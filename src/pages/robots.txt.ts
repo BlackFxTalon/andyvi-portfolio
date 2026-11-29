@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { sitePath } from "../utils/site-path.ts";
 
 export const prerender = true;
 
@@ -25,7 +26,7 @@ export const GET: APIRoute = ({ site }) => {
   const siteUrl = new URL(site?.toString() ?? fallbackSite);
   const body = shouldBlockIndexing()
     ? ["User-agent: *", "Disallow: /"]
-    : ["User-agent: *", "Allow: /", `Sitemap: ${new URL("/sitemap.xml", siteUrl).toString()}`];
+    : ["User-agent: *", "Allow: /", `Sitemap: ${new URL(sitePath("/sitemap.xml"), siteUrl).toString()}`];
 
   return new Response(`${body.join("\n")}\n`, {
     headers: {

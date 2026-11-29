@@ -1,12 +1,13 @@
 ---
 import technologies from './technologies.json';
+import { sitePath } from '@/utils/site-path';
 ---
 <div class="tape" aria-label="Технологии, с которыми работаю">
   <span class="tape-label">Работаю с</span>
   <div class="marquee" id="technology-marquee"><div class="marquee-track" style="--tape-duration: 174s">
     {[0, 1, 2, 3].map((copy) => <ul class:list={['set', { dup: copy > 0 }]} aria-hidden="true">
       {technologies.map((tech) => <li class="tech" data-tech={tech.name}>
-        {tech.generic ? <svg class="ti is-generic" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg> : <img class={tech.iconClass} src={tech.src} alt="" width={tech.width} height="18" decoding="async" />}
+        {tech.generic ? <svg class="ti is-generic" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg> : <img class={tech.iconClass} src={tech.src ? sitePath(tech.src) : undefined} alt="" width={tech.width} height="18" decoding="async" />}
         <span>{tech.name}</span>
       </li>)}
     </ul>)}

@@ -2,7 +2,10 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 4321);
 const host = "127.0.0.1";
-const baseURL = `http://${host}:${port}`;
+const basePath = process.env.PORTFOLIO_TARGET === "pages" ? "/andyvi-portfolio/" : "/";
+const baseURL = `http://${host}:${port}${basePath}`;
+const serve = `node tests/e2e/support/serve-dist.mjs ${host} ${port} ${basePath}`;
+const skipBuild = process.env.PLAYWRIGHT_SKIP_BUILD === "1";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -29,9 +32,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run preview -- --host ${host} --port ${port}`,
+    command: skipBuild ? serve : `npm run build && ${serve}`,
     url: baseURL,
     timeout: 120_000,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
 });

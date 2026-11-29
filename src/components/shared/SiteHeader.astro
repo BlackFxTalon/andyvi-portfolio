@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "@/utils/site-path";
 interface Props { current?: 'home' | 'works' | 'about' | 'contacts' | 'prices'; currentKind?: 'page' | 'location' }
 const { current, currentKind = 'page' } = Astro.props;
 const links = [
@@ -9,9 +10,9 @@ const links = [
 ];
 ---
 <header class="menubar">
-  <a class="brand" href="/" aria-label="AndyVi — главная"><span class="brand-mark" aria-hidden="true">a/v</span>AndyVi</a>
+  <a class="brand" href={sitePath("/")} aria-label="AndyVi — главная"><span class="brand-mark" aria-hidden="true">a/v</span>AndyVi</a>
   <nav aria-label="Навигация">
-    {links.map((link) => <a href={link.href} aria-current={current === link.key ? currentKind : undefined}>{link.label}</a>)}
+    {links.map((link) => <a href={sitePath(link.href)} aria-current={current === link.key ? currentKind : undefined}>{link.label}</a>)}
   </nav>
   <span class="who">Андрей Воронцов <span>Веб-разработчик</span></span>
   <button class="motion js-control" id="motion" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#pause" /></svg><span>Остановить анимацию</span></button>

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "@/utils/site-path";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteHeader from "../components/shared/SiteHeader.astro";
 import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
@@ -10,7 +11,7 @@ import SiteFooter from "../components/shared/SiteFooter.astro";
 <SiteHeader />
 <main id="main" class="page nf" tabindex="-1">
  <p class="kicker" data-enter style="--d:.05s">404 / lost signal</p>
-<section class="window " id="lost" aria-labelledby="lost-label"><div class="titlebar"><h2 id="lost-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Сигнал потерян</h2></div><div class="nf-body"><p class="nf-code" aria-hidden="true">404</p><h1 id="nf-title" data-enter style="--d:.15s">Страница <span>не найдена</span></h1><p class="lead" data-enter style="--d:.25s">Такой страницы нет. Посмотрите проекты или свяжитесь со мной.</p><nav class="actions" aria-label="Навигация со страницы 404" data-enter style="--d:.35s"><a class="primary" href="/">Проекты <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary" href="/about">Обо мне <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary" href="/contacts">Контакты <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></div></section>
+<section class="window " id="lost" aria-labelledby="lost-label"><div class="titlebar"><h2 id="lost-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Сигнал потерян</h2></div><div class="nf-body"><p class="nf-code" aria-hidden="true">404</p><h1 id="nf-title" data-enter style="--d:.15s">Страница <span>не найдена</span></h1><p class="lead" data-enter style="--d:.25s">Такой страницы нет. Посмотрите проекты или свяжитесь со мной.</p><nav class="actions" aria-label="Навигация со страницы 404" data-enter style="--d:.35s"><a class="primary" href={sitePath("/")}>Проекты <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary" href={sitePath("/about")}>Обо мне <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="secondary" href={sitePath("/contacts")}>Контакты <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav></div></section>
 </main>
 <SiteFooter variant="contact" />
 </SiteLayout>

@@ -35,10 +35,9 @@ const components = {
   "waha-slot-game": Case12
 };
 export function getStaticPaths() {
-  return caseSlugs.map((slug) => ({ params: { slug } }));
+  return caseSlugs.filter((slug) => slug !== "autoapp").map((slug) => ({ params: { slug } }));
 }
 const slug = Astro.params.slug!;
-if (slug === "autoapp") return Astro.redirect("/works/vezemkolesa", 301);
 const project = cases.find((item) => item.slug === slug);
 if (!project) throw new Error(`Unknown case: ${slug}`);
 const CaseBody = components[project.slug];

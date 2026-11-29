@@ -1,0 +1,22 @@
+---
+import { sitePath } from "@/utils/site-path";
+
+interface Props {
+  to: string;
+  label: string;
+}
+const { to, label } = Astro.props;
+const href = sitePath(to);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0; url=${href}`} />
+    <link rel="canonical" href={new URL(href, Astro.site).href} />
+    <title>{label}</title>
+  </head>
+  <body><a href={href}>{label}</a></body>
+</html>

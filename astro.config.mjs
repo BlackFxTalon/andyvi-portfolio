@@ -1,15 +1,12 @@
 import { defineConfig } from "astro/config";
-import node from "@astrojs/node";
-
 import icon from "astro-icon";
 
-export default defineConfig({
-  site: "https://andyvi.ru",
-  output: "static",
+const pages = process.env.PORTFOLIO_TARGET === "pages";
 
-  adapter: node({
-    mode: "standalone",
-  }),
+export default defineConfig({
+  site: pages ? "https://blackfxtalon.github.io" : "https://andyvi.ru",
+  base: pages ? "/andyvi-portfolio" : "/",
+  output: "static",
 
   prefetch: {
     prefetchAll: false,
