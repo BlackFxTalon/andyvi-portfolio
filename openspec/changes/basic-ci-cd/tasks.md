@@ -7,7 +7,7 @@
 
 ## 2. GitHub Actions
 
-- [ ] 2.1 Update the workflow to run `npm ci`, validation/build, then Chromium against the same output on PRs and `main`. Verify workflow syntax and the production-profile commands locally; confirm a GitHub PR run has no deployment job or publish permissions.
+- [x] 2.1 Update the workflow to run `npm ci`, validation/build, then Chromium against the same output on PRs and `main`. Verified by GitHub Actions run [46300664357](https://github.com/BlackFxTalon/andyvi-portfolio/actions/runs/46300664357): 15 unit/smoke tests, 28 Chromium tests, read-only token, upload and deployment skipped.
 - [x] 2.2 Add a dependent, serialized Pages deployment for successful `main` builds only. Verify the upload path, job permissions and guards, including that a failed check prevents deployment.
 - [x] 2.3 Add public smoke verification with bounded retries and an expected commit marker. Exercise success and failure against a local static server; document Pages setup and revert-based recovery in the README.
 
