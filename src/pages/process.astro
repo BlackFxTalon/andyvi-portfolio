@@ -1,3 +1,5 @@
 ---
-return Astro.redirect("/about", 301);
+import StaticRedirect from "@/components/shared/StaticRedirect.astro";
 ---
+
+<StaticRedirect to="/about" label="Обо мне" />

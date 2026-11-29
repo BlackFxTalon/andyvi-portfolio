@@ -1,4 +1,6 @@
 ---
+import { sitePath } from "@/utils/site-path";
+
 interface Props {
   title: string;
   description: string;
@@ -10,10 +12,10 @@ interface Props {
   robots?: string;
 }
 const { title, description, canonical, styles, scripts = [], modules = [], home = false, robots } = Astro.props;
-const canonicalUrl = new URL(canonical, Astro.site ?? 'https://andyvi.ru');
+const canonicalUrl = new URL(sitePath(canonical), Astro.site);
 ---
 <!doctype html>
-<html lang="ru" data-type="software">
+<html lang="ru" data-type="software" data-base-path={sitePath("/").slice(0, -1)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -24,12 +26,12 @@ const canonicalUrl = new URL(canonical, Astro.site ?? 'https://andyvi.ru');
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl.toString()} />
     {robots && <meta name="robots" content={robots} />}
-    <link rel="icon" href="/prototype-36/assets/36-favicon.svg" />
-    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <link rel="icon" href={sitePath("/prototype-36/assets/36-favicon.svg")} />
+    {styles.map((href) => <link rel="stylesheet" href={sitePath(href)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
     {home && <script is:inline>try { if (localStorage.getItem('ld36') && !/[?&]loader\b/.test(location.search)) document.documentElement.classList.add('ld-skip'); } catch (e) {}</script>}
-    {scripts.map((src) => <script is:inline defer src={src}></script>)}
-    {modules.map((src) => <script is:inline type="module" src={src}></script>)}
+    {scripts.map((src) => <script is:inline defer src={sitePath(src)}></script>)}
+    {modules.map((src) => <script is:inline type="module" src={sitePath(src)}></script>)}
   </head>
   <body><slot /></body>
 </html>

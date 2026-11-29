@@ -212,8 +212,9 @@
     $('#project-index').textContent = `0${i + 1} / 03`;
     $('#project-name').textContent = p.name;
     $('#project-kind').textContent = p.kind;
-    $('#case-link').href = `/works/${p.slug}`;
-    $('#project-preview').href = `/works/${p.slug}`;
+    const casePath = `${document.documentElement.dataset.basePath}/works/${p.slug}`;
+    $('#case-link').href = casePath;
+    $('#project-preview').href = casePath;
     $('#project-preview').setAttribute('aria-label', `Открыть кейс: ${p.name}`);
     announce(`Выбран проект: ${p.name}`);
     const win = $('#projects');

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from "@/utils/site-path";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteHeader from "../components/shared/SiteHeader.astro";
 import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
@@ -15,7 +16,7 @@ import ProfileStrengths from "../components/about/ProfileStrengths.astro";
 <SiteHeader current="about" />
 <main id="main" class="page" tabindex="-1">
  <header class="page-head"><div class="ph-text"><h1 data-enter style="--d:.15s">Обо <span>мне</span></h1><p class="lead" data-enter style="--d:.25s">Frontend-разработчик с опытом больше 7 лет. Основной стек — Vue, Nuxt и TypeScript.</p></div>
- <p class="about-cta" data-enter style="--d:.35s"><a class="primary" href="/contacts" style="width:max-content">Обсудить задачу <svg aria-hidden="true"><use href="#arrow"/></svg></a></p></header>
+ <p class="about-cta" data-enter style="--d:.35s"><a class="primary" href={sitePath("/contacts")} style="width:max-content">Обсудить задачу <svg aria-hidden="true"><use href="#arrow"/></svg></a></p></header>
 <div class="term-slot" id="term-slot"><section class="window term" id="term" aria-labelledby="term-label"><div class="titlebar"><h2 id="term-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Терминал · профиль</h2><button class="drag-handle js-control" id="term-grip" type="button" aria-label="Переместить окно «Терминал»: стрелки двигают на 16 пикселей, с Shift на 48" aria-describedby="term-help"><span aria-hidden="true"></span></button><div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="term-body" aria-label="Свернуть: Терминал"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Терминал"><span class="max-icon" aria-hidden="true"></span></button></div></div>
  <div class="win-body" id="term-body">
   <div class="screen" id="screen" aria-live="polite"><ProfileBio /><ProfileSkills /><ProfileCareer /><ProfileApproach /><ProfilePrinciples /><ProfileStrengths /></div>

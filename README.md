@@ -30,10 +30,19 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Для проверки в WebKit: `npx playwright install webkit`, затем `npm run test:e2e:webkit`. Playwright проверяет собранный сайт через Astro Preview.
+Для проверки в WebKit: `npx playwright install webkit`, затем `npm run test:e2e:webkit`. Playwright проверяет статическую сборку.
 
-Текущий GitHub Actions workflow запускает `npm ci` и `npm run validate` на pull request и push в `main`. Деплой в workflow не настроен.
+## GitHub Pages
 
-## Сборка
+Локально `npm run build` собирает сайт для корня (`/`), а `npm run preview` открывает `dist/`. Чтобы воспроизвести Pages-профиль в POSIX-shell:
 
-`npm run build` создаёт `dist/`. `npm run preview` запускает локальный просмотр сборки. Канонический домен настроен в `astro.config.mjs`: `https://andyvi.ru`.
+```sh
+PORTFOLIO_TARGET=pages npm run validate
+PORTFOLIO_TARGET=pages PLAYWRIGHT_SKIP_BUILD=1 npm run test:e2e
+```
+
+В PowerShell задайте переменные через `$env:PORTFOLIO_TARGET = "pages"` и `$env:PLAYWRIGHT_SKIP_BUILD = "1"`. Профиль Pages собирает сайт для `https://blackfxtalon.github.io/andyvi-portfolio/` и не меняет DNS `andyvi.ru`.
+
+1. Перед первой публикацией выберите **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+2. CI проверяет PR в `main` без публикации. После push в `main` GitHub Pages получает тот же `dist/`, который прошёл Chromium, а smoke-проверка подтверждает SHA и работоспособность опубликованного сайта.
+3. Если опубликованная версия сломана, создайте PR с revert ошибочного изменения (не переписывая историю `main`). После merge дождитесь зелёных проверок и smoke-теста для SHA восстановленной сборки. Если первая публикация ещё не прошла, исправьте проблему и повторите релиз — откатываться пока не на что.
