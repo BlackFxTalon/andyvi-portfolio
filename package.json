@@ -17,19 +17,23 @@
     "test": "npm run test:unit",
     "test:unit": "node --test",
     "test:coverage": "node --test --experimental-test-coverage",
-    "test:e2e": "node --test tests/e2e",
+    "test:e2e": "playwright test",
+    "test:e2e:webkit": "playwright test --config=playwright.webkit.config.ts",
     "build": "astro build",
     "validate": "npm run check && npm run lint && npm run format:check && npm run test:unit && npm run build",
     "supervibe-update": "supervibe-update"
   },
   "dependencies": {
-    "@astrojs/node": "10.1.4",
-    "astro": "6.4.8",
-    "nodemailer": "9.0.1"
+    "@astrojs/node": "11.1.12",
+    "@iconify-json/logos": "^1.2.11",
+    "astro": "7.4.11",
+    "astro-icon": "^1.1.5",
+    "nodemailer": "10.5.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",
     "@playwright/test": "^1.61.1",
+    "@types/jsdom": "^28.0.3",
     "@types/node": "24.13.2",
     "@types/nodemailer": "8.0.1",
     "jsdom": "^29.1.1",

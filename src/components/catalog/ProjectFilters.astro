@@ -1,0 +1,12 @@
+<section class="window win-ctl projects-filter" aria-labelledby="filters-title" id="filters">
+  <div class="titlebar"><h2 id="filters-title"><svg aria-hidden="true"><use href="#i-filter"/></svg>Фильтры</h2>
+    <button class="drag-handle js-control" type="button" data-grip aria-label="Переместить окно «Фильтры»: стрелки двигают на 16 пикселей, с Shift на 48"><span aria-hidden="true"></span></button>
+    <div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="filters-body" aria-label="Свернуть: Фильтры"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Фильтры"><span class="max-icon" aria-hidden="true"></span></button></div>
+  </div>
+  <div class="win-body " id="filters-body"><form class="project-filters" id="project-filters" role="search" hidden>
+  <label class="project-field"><span>Поиск</span><input type="search" name="query" placeholder="Название или стек" autocomplete="off"></label>
+  <label class="project-field"><span id="project-category-label">Категория</span><select name="category" aria-labelledby="project-category-label"><option value="all">Все категории</option><option value="sites">Сайты</option><option value="apps">Веб-приложения</option><option value="shop">Магазины</option><option value="crm">CRM / ERP</option><option value="automation">Автоматизация</option><option value="ai">ИИ</option><option value="games">Игры</option></select></label>
+  <label class="project-field"><span id="project-sort-label">Сортировка</span><select name="sort" aria-labelledby="project-sort-label"><option value="selected">Сначала основные</option><option value="title-asc">По названию А → Я</option><option value="title-desc">По названию Я → А</option></select></label>
+  <button class="project-reset" id="project-reset" type="reset">Сбросить</button>
+</form><noscript><p class="hint">Для поиска и сортировки включите JavaScript. Все проекты доступны ниже.</p></noscript></div>
+</section>

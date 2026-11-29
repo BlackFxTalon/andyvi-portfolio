@@ -5,17 +5,10 @@ import { describe, it } from "node:test";
 
 import { GET as robotsGet } from "../../src/pages/robots.txt.ts";
 import { GET as sitemapGet } from "../../src/pages/sitemap.xml.ts";
+import { caseSlugs } from "../../src/data/case-slugs.ts";
 
 const site = new URL("https://andyvi.ru");
-const canonicalRoutes = ["/", "/works", "/about", "/process", "/contacts"] as const;
-const pageFiles = [
-  ["src/pages/index.astro", "/"],
-  ["src/pages/works.astro", "/works"],
-  ["src/pages/about.astro", "/about"],
-  ["src/pages/process.astro", "/process"],
-  ["src/pages/contacts.astro", "/contacts"],
-  ["src/pages/404.astro", "/404"],
-] as const;
+const canonicalRoutes = ["/", "/works", "/about", "/contacts", "/prices", ...caseSlugs.filter((slug) => slug !== "autoapp").map((slug) => `/works/${slug}`)];
 
 async function responseText(responseOrPromise: Response | Promise<Response>): Promise<string> {
   const response = await responseOrPromise;
@@ -69,34 +62,17 @@ describe("SEO static contract", () => {
     assert.equal(locs.some((loc) => loc.includes("?") || loc.includes("#") || loc.endsWith("/404")), false);
   });
 
-  it("keeps route canonical metadata explicit and query-free", async () => {
-    for (const [file, canonicalPath] of pageFiles) {
-      const source = await readFile(join(process.cwd(), file), "utf8");
-
-      assert.match(source, new RegExp(`canonicalPath="${canonicalPath.replace("/", "\\/")}"`));
-      assert.doesNotMatch(canonicalPath, /[?#]/);
-    }
+  it("shares canonical and favicon metadata through the Astro layout", async () => {
+    const layout = await readFile(join(process.cwd(), "src/layouts/SiteLayout.astro"), "utf8");
+    assert.match(layout, /rel="canonical" href=\{canonicalUrl\.toString\(\)\}/);
+    assert.match(layout, /href="\/prototype-36\/assets\/36-favicon\.svg"/);
+    const icon = await readFile(join(process.cwd(), "public/prototype-36/assets/36-favicon.svg"), "utf8");
+    assert.match(icon, /<svg/);
   });
 
-  it("keeps the branded 404 route crawl-safe but out of the sitemap", async () => {
+  it("marks the 404 page noindex and excludes it from the sitemap", async () => {
     const source = await readFile(join(process.cwd(), "src/pages/404.astro"), "utf8");
-
-    assert.match(source, /canonicalPath="\/404"/);
-    assert.match(source, /currentPage="home"/);
-    assert.match(source, /404 \/ lost signal/);
-    assert.match(source, /href="\/works"/);
-    assert.match(source, /href="\/process"/);
-    assert.match(source, /href="\/contacts"/);
-    assert.equal(canonicalRoutes.includes("/404" as (typeof canonicalRoutes)[number]), false);
-  });
-
-  it("provides the BaseLayout default Open Graph PNG at 1200x630", async () => {
-    const layout = await readFile(join(process.cwd(), "src/layouts/BaseLayout.astro"), "utf8");
-    const image = await readFile(join(process.cwd(), "public/og-image.png"));
-
-    assert.match(layout, /ogImage = "\/og-image\.png"/);
-    assert.equal(image.toString("ascii", 1, 4), "PNG");
-    assert.equal(image.readUInt32BE(16), 1200);
-    assert.equal(image.readUInt32BE(20), 630);
+    assert.match(source, /robots="noindex, follow"/);
+    assert.equal(canonicalRoutes.includes("/404"), false);
   });
 });

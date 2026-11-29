@@ -1,0 +1,55 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import SiteBackdrop from "../../components/shared/SiteBackdrop.astro";
+import SiteHeader from "../../components/shared/SiteHeader.astro";
+import SiteFooter from "../../components/shared/SiteFooter.astro";
+import { cases } from "../../data/cases";
+import { caseSlugs } from "../../data/case-slugs.ts";
+import Case0 from "../../components/cases/ai-avito-admin.astro";
+import Case1 from "../../components/cases/domerok.astro";
+import Case2 from "../../components/cases/dune-react.astro";
+import Case3 from "../../components/cases/emperors-wrath-crash.astro";
+import Case4 from "../../components/cases/enterplan.astro";
+import Case5 from "../../components/cases/fitness.astro";
+import Case6 from "../../components/cases/fl-telegram.astro";
+import Case7 from "../../components/cases/gigabacklog-agent.astro";
+import Case8 from "../../components/cases/interno.astro";
+import Case9 from "../../components/cases/kashtanka.astro";
+import Case10 from "../../components/cases/teplobaza.astro";
+import Case11 from "../../components/cases/vezemkolesa.astro";
+import Case12 from "../../components/cases/waha-slot-game.astro";
+
+const components = {
+  "ai-avito-admin": Case0,
+  "domerok": Case1,
+  "dune-react": Case2,
+  "emperors-wrath-crash": Case3,
+  "enterplan": Case4,
+  "fitness": Case5,
+  "fl-telegram": Case6,
+  "gigabacklog-agent": Case7,
+  "interno": Case8,
+  "kashtanka": Case9,
+  "teplobaza": Case10,
+  "vezemkolesa": Case11,
+  "waha-slot-game": Case12
+};
+export function getStaticPaths() {
+  return caseSlugs.map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug!;
+if (slug === "autoapp") return Astro.redirect("/works/vezemkolesa", 301);
+const project = cases.find((item) => item.slug === slug);
+if (!project) throw new Error(`Unknown case: ${slug}`);
+const CaseBody = components[project.slug];
+const assets = "/prototype-36/assets/";
+---
+<SiteLayout title={project.title} description={project.description} canonical={`/works/${slug}`}
+  styles={[assets + "36-projects.css", assets + "36-case.css"]}
+  scripts={[assets + "page-light.js", assets + "36-win.js"]}
+  modules={project.gallery ? [assets + "36-case-media.js", assets + "page-scene.js"] : [assets + "page-scene.js"]}>
+  <SiteBackdrop />
+  <SiteHeader current="works" currentKind="location" />
+  <CaseBody />
+  <SiteFooter variant="link" />
+</SiteLayout>

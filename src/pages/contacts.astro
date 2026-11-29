@@ -1,36 +1,17 @@
 ---
-export const prerender = false;
-
-import { actions, isInputError } from "astro:actions";
-import ContactSection from "@/components/contacts/ContactSection.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const result = Astro.getActionResult(actions.contact.send);
-const fields = isInputError(result?.error) ? result.error.fields : {};
-const isAccepted = result?.data?.ok === true;
-const actionError =
-  result?.data?.ok === false
-    ? result.data.error
-    : result?.error && !isInputError(result.error)
-      ? {
-          code: "request_failed",
-          message:
-            "Сообщение не удалось отправить сейчас. Попробуйте позже или напишите напрямую.",
-        }
-      : undefined;
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SiteHeader from "../components/shared/SiteHeader.astro";
+import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
+import SiteFooter from "../components/shared/SiteFooter.astro";
+import ContactChannels from "../components/contacts/ContactChannels.astro";
+import ContactRequest from "../components/contacts/ContactRequest.astro";
 ---
-
-<BaseLayout
-  title="AndyVi — Контакты"
-  description="Связаться с AndyVi: проект, вопрос или предложение по frontend-разработке."
-  currentPage="contacts"
-  canonicalPath="/contacts"
->
-  <ContactSection
-    action={actions.contact.send}
-    fields={fields}
-    isAccepted={isAccepted}
-    actionError={actionError}
-  />
-</BaseLayout>
-
+<SiteLayout title="AndyVi — Контакты / 36" description="Связаться с AndyVi: проект, вопрос или предложение по frontend-разработке." canonical="/contacts" styles={["/prototype-36/assets/36-pages.css"]} scripts={["/prototype-36/assets/page-light.js", "/prototype-36/assets/36-contacts.js", "/prototype-36/assets/36-win.js"]} modules={["/prototype-36/assets/page-scene.js"]}>
+<SiteBackdrop />
+<SiteHeader current="contacts" />
+<main id="main" class="page" tabindex="-1">
+ <header class="page-head"><p class="kicker" data-enter style="--d:.05s">Свяжитесь со мной</p><h1 id="contacts-title" data-enter style="--d:.15s"><span>Контакты</span></h1><p class="lead" data-enter style="--d:.25s">Есть проект, вопрос или предложение? Напишите, и я отвечу с понятным следующим шагом: формат, сроки, риски и что потребуется от команды.</p></header>
+ <div class="cols cols-eq"><div class="stack"><ContactChannels /></div><ContactRequest /></div>
+</main>
+<SiteFooter variant="contact" />
+</SiteLayout>

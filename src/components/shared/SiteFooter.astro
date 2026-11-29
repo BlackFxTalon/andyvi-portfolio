@@ -1,0 +1,17 @@
+---
+interface Props { variant?: 'home' | 'contact' | 'link' }
+const { variant = 'contact' } = Astro.props;
+---
+<footer class="footer">
+  {variant === 'home' && <nav class="dock js-control" aria-label="Окна рабочего стола">
+    <button type="button" data-open="projects" aria-pressed="true"><svg aria-hidden="true"><use href="#i-project" /></svg><span>Проекты</span></button>
+    <button type="button" data-open="terminal" aria-pressed="false"><svg aria-hidden="true"><use href="#i-terminal" /></svg><span>Терминал</span></button>
+    <button type="button" data-open="flow" aria-pressed="false"><svg aria-hidden="true"><use href="#i-flow" /></svg><span>Автоматизация</span></button>
+    <button type="button" data-open="contact" aria-pressed="true"><svg aria-hidden="true"><use href="#i-contact" /></svg><span>Контакты</span></button>
+    <button type="button" id="reset" aria-label="Восстановить исходное расположение окон"><svg aria-hidden="true"><use href="#i-reset" /></svg><span>Сбросить</span></button>
+  </nav>}
+  {variant === 'link' ? <nav class="foot-links" aria-label="Контакты"><a href="/contacts">Связаться со мной</a></nav> : <nav class={variant === 'home' ? 'nojs-links' : 'foot-links'} aria-label="Контакты">
+    <a href="https://t.me/Black_Claw14">Telegram</a><a href="https://max.ru/u/f9LHodD0cOK8emvGsU0u830ZMvqsY5-e4TwKxVVc-uxrYZ8vXUhzVEPRDGg">MAX</a><a href="mailto:andyv@inbox.ru">andyv@inbox.ru</a>
+  </nav>}
+</footer>
+<p class="sr-only" role="status" id="status"></p>

@@ -1,0 +1,27 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SiteHeader from "../components/shared/SiteHeader.astro";
+import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
+import SiteFooter from "../components/shared/SiteFooter.astro";
+import PriceChatbot from "../components/prices/PriceChatbot.astro";
+import PriceLearn from "../components/prices/PriceLearn.astro";
+import PriceSetup from "../components/prices/PriceSetup.astro";
+import PriceSites from "../components/prices/PriceSites.astro";
+import PriceReact from "../components/prices/PriceReact.astro";
+import PriceApps from "../components/prices/PriceApps.astro";
+import PriceApi from "../components/prices/PriceApi.astro";
+import PriceShop from "../components/prices/PriceShop.astro";
+import PriceAuto from "../components/prices/PriceAuto.astro";
+import PricePython from "../components/prices/PricePython.astro";
+import PriceAudit from "../components/prices/PriceAudit.astro";
+import PriceGeneral from "../components/prices/PriceGeneral.astro";
+---
+<SiteLayout title="AndyVi — Цены" description="Цены на чат-боты, ИИ-решения, настройку нейросетей, обучение и веб-разработку." canonical="/prices" styles={["/prototype-36/assets/36-prices.css"]} scripts={["/prototype-36/assets/page-light.js", "/prototype-36/assets/36-win.js"]} modules={["/prototype-36/assets/page-scene.js"]}>
+<SiteBackdrop />
+<SiteHeader current="prices" />
+<main id="main" class="page" tabindex="-1">
+ <header class="page-head"><p class="kicker" data-enter style="--d:.05s">Прайс-лист</p><h1 data-enter style="--d:.15s"><span>Цены</span></h1><p class="lead" data-enter style="--d:.25s">Чат-боты и ИИ, нейросети для работы, сайты, приложения и автоматизация. Цену называю после обсуждения задачи.</p></header>
+<p class="group-h">Чат-боты, нейросети и обучение<span>цены из объявлений на Авито</span></p><div class="price-grid"><div class="pg-col"><PriceChatbot /><PriceLearn /></div><div class="pg-col"><PriceSetup /></div></div><p class="group-h">Сайты, приложения и автоматизация<span>цену называю после обсуждения задачи</span></p><div class="price-grid"><div class="pg-col"><PriceSites /><PriceReact /><PriceApps /><PriceApi /></div><div class="pg-col"><PriceShop /><PriceAuto /><PricePython /><PriceAudit /><PriceGeneral /></div></div>
+</main>
+<SiteFooter variant="contact" />
+</SiteLayout>

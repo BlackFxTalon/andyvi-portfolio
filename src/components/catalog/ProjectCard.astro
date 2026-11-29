@@ -1,0 +1,12 @@
+---
+import type projects from '../../data/catalog.json';
+type Project = (typeof projects)[number];
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<li class="project-card" data-search={project.search}>
+  <a class="project-card-preview" href={project.href} aria-label={`Открыть проект: ${project.title}`}><figure class="project-figure"><img src={project.image} width={project.width} height={project.height} alt={project.alt} loading={project.lazy ? 'lazy' : undefined} decoding="async" />{project.caption && <small>{project.caption}</small>}</figure></a><div class="project-copy"><p class="project-type">{project.type}</p><h3>{project.title}</h3>
+  <p class="project-summary">{project.summary}</p>
+  <ul class="project-tags" aria-label="Категории проекта">{project.tags.map((tag) => <li class="project-tag" data-category={tag.category}>{tag.label}</li>)}</ul>
+  <a class="primary project-card-link" href={project.href} aria-label={`О проекте: ${project.title}`}>Смотреть проект <svg aria-hidden="true"><use href="#arrow"></use></svg></a></div>
+</li>

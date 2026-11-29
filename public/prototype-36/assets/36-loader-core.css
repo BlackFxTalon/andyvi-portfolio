@@ -1,0 +1,25 @@
+/* Загрузочный экран 36 («Трассировка»). Подключается к 36.html и к прототипу 36-loader.html.
+   Все правила под .loader, чтобы не задевать стили страницы. Прогресс --p (0..1) задаёт 36-loader.js. */
+.loader{--bg:#0a1017;--copper:#d98c5f;--copper-hi:#efa97c;--line:#2a3746;--muted:#b4c0cc;--p:0;
+  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;align-content:center;overflow:hidden;
+  background:var(--bg);color:#eaeef2;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;
+  transition:opacity .5s ease,visibility 0s linear .5s}
+.loader::before{content:'';position:absolute;inset:0;background:linear-gradient(#2a374633 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#2a374633 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);pointer-events:none}
+.loader>*{position:relative}
+.loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.loader[hidden]{display:none}
+html:not(.js) .loader,html.ld-skip .loader{display:none}
+.loader .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.loader .ld-wrap{width:min(760px,92vw)}
+.loader svg{display:block;width:100%;height:auto;overflow:visible}
+.loader .base{fill:none;stroke:var(--line);stroke-width:2}
+.loader .live{fill:none;stroke:var(--copper);stroke-width:2;stroke-dasharray:1 10;stroke-dashoffset:max(0,calc(1 - (var(--p) - var(--a,0)) * 1.7));filter:drop-shadow(0 0 4px #d98c5f99)}
+.loader .node{fill:var(--bg);stroke:var(--copper-hi);stroke-width:2;opacity:calc((var(--p) - var(--k)) * 14)}
+.loader .chip{fill:var(--copper);stroke:none}
+.loader .halo{fill:none;stroke:var(--copper-hi);stroke-width:2;opacity:calc((var(--p) - .1) * 1.1);animation:ld-pulse 1.6s ease-out infinite;transform-origin:380px 120px;transform-box:view-box}
+.loader text{fill:#1a0f09;stroke:none;font:600 26px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.13em}
+.loader .ld-meta{display:flex;justify-content:space-between;gap:20px;margin-top:18px;color:var(--muted)}
+.loader .ld-meta output{color:var(--copper-hi);font-variant-numeric:tabular-nums}
+@keyframes ld-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.loader{transition:none!important}.loader .halo{animation:none}}

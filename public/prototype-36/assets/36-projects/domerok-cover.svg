@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="431" viewBox="0 0 842 431">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#233140"/></pattern>
+    <linearGradient id="plate" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#192734"/><stop offset="1" stop-color="#0e151e"/></linearGradient>
+  </defs>
+  <path fill="url(#plate)" d="M0 0h842v431H0z"/>
+  <path fill="url(#grid)" d="M0 0h842v431H0z" opacity=".56"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="66" y="92" fill="#efa97c" font-size="21" letter-spacing="3">CRM · ПОД NDA</text>
+    <text x="64" y="159" fill="#edf3f7" font-size="58" font-weight="650">Домерок</text>
+    <text x="67" y="201" fill="#a9c8de" font-size="24">Для управляющих компаний</text>
+    <g fill="#121c26" stroke="#566776" stroke-width="2">
+      <rect x="66" y="259" width="202" height="63" rx="6"/>
+      <rect x="320" y="259" width="202" height="63" rx="6"/>
+      <rect x="574" y="259" width="202" height="63" rx="6"/>
+    </g>
+    <path d="M268 291h52m-12-6 9 6-9 6m214-6h52m-12-6 9 6-9 6" fill="none" stroke="#efa97c" stroke-width="2"/>
+    <g fill="#edf3f7" font-size="22" text-anchor="middle">
+      <text x="167" y="299">Обращение</text>
+      <text x="421" y="299">Исполнитель</text>
+      <text x="675" y="299">Начисление</text>
+    </g>
+  </g>
+</svg>
