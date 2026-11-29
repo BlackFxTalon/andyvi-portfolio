@@ -17,6 +17,10 @@ build/
 coverage/
 .nyc_output/
 .vite/
+/playwright-report/
+/test-results/
+/.playwright-mcp/
+/.taste-skill/
 
 # Logs
 *.log
@@ -32,3 +36,5 @@ Thumbs.db
 
 .codex
 .supervibe
+session-export-parts
+session-export-andyvi.md
