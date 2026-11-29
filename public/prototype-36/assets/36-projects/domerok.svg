@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#233140" stroke-width="1"/></pattern></defs>
+<path fill="#0e151e" d="M0 0h640v360H0z"/><path fill="url(#grid)" d="M0 0h640v360H0z"/>
+<g fill="none" stroke="#364959" stroke-width="2"><path d="M0 80h96l26 26h50m468 128h-88l-26-26h-49M0 238h94l32 32h62m452-174h-90l-26 26h-48"/><circle cx="126" cy="270" r="3"/><circle cx="524" cy="122" r="3"/></g>
+<g fill="#14202c" stroke="#d98c5f" stroke-width="2.5" stroke-linejoin="round"><path d="M320 113v49m0 0H214v48m106-48h106v48"/><rect x="263" y="76" width="114" height="38"/><rect x="162" y="210" width="104" height="50"/><rect x="374" y="210" width="104" height="50"/><path d="M180 235h68m144 0h68M285 95h70"/></g>
+<text x="602" y="324" text-anchor="end" font-family="monospace" font-size="15" fill="#a9c8de">05 / CRM</text></svg>

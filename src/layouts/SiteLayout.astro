@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  styles: string[];
+  scripts?: string[];
+  modules?: string[];
+  home?: boolean;
+  robots?: string;
+}
+const { title, description, canonical, styles, scripts = [], modules = [], home = false, robots } = Astro.props;
+const canonicalUrl = new URL(canonical, Astro.site ?? 'https://andyvi.ru');
+---
+<!doctype html>
+<html lang="ru" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1017" />
+    {home && <meta name="page-type" content="software" />}
+    {home && <meta name="site-kind" content="software" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+    {robots && <meta name="robots" content={robots} />}
+    <link rel="icon" href="/prototype-36/assets/36-favicon.svg" />
+    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {home && <script is:inline>try { if (localStorage.getItem('ld36') && !/[?&]loader\b/.test(location.search)) document.documentElement.classList.add('ld-skip'); } catch (e) {}</script>}
+    {scripts.map((src) => <script is:inline defer src={src}></script>)}
+    {modules.map((src) => <script is:inline type="module" src={src}></script>)}
+  </head>
+  <body><slot /></body>
+</html>

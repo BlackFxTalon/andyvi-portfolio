@@ -1,126 +1,29 @@
 ---
-import AboutLeftStack from "@/components/about/AboutLeftStack.astro";
-import AboutRightPanel from "@/components/about/AboutRightPanel.astro";
-import HudDecor from "@/components/hud/HudDecor.astro";
-import RightRuler from "@/components/hud/RightRuler.astro";
-import PageFrame from "@/components/shared/PageFrame.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import SiteHeader from "../components/shared/SiteHeader.astro";
+import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
+import SiteFooter from "../components/shared/SiteFooter.astro";
+import ProfileBio from "../components/about/ProfileBio.astro";
+import ProfileSkills from "../components/about/ProfileSkills.astro";
+import ProfileCareer from "../components/about/ProfileCareer.astro";
+import ProfileApproach from "../components/about/ProfileApproach.astro";
+import ProfilePrinciples from "../components/about/ProfilePrinciples.astro";
+import ProfileStrengths from "../components/about/ProfileStrengths.astro";
 ---
-
-<BaseLayout
-  title="AndyVi — Обо мне"
-  description="Frontend-разработчик AndyVi: подход, принципы, ключевые компетенции и опыт работы."
-  currentPage="about"
-  canonicalPath="/about"
->
-  <PageFrame id="frame" class="about-frame" label="Обо мне">
-    <div class="about-page" data-layer="About / production route">
-      <div class="hud-glow left" aria-hidden="true"></div>
-      <div class="hud-glow right" aria-hidden="true"></div>
-      <AboutLeftStack />
-      <AboutRightPanel />
-      <RightRuler current="03" total="05" label="Индикатор 03-05" />
-      <HudDecor />
-    </div>
-  </PageFrame>
-</BaseLayout>
-
-<style>
-  :global(.about-frame) {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(0, 2, 7, 0.72),
-        rgba(0, 4, 10, 0.98) 50%,
-        rgba(0, 2, 7, 0.99)
-      ),
-      radial-gradient(
-        circle at 32% 40%,
-        rgba(80, 156, 190, 0.14),
-        transparent 34%
-      ),
-      radial-gradient(
-        circle at 64% 33%,
-        rgba(126, 210, 255, 0.08),
-        transparent 30%
-      ),
-      var(--bg);
-  }
-
-  :global(.about-frame)::before {
-    background:
-      radial-gradient(
-        circle at 20% 44%,
-        rgba(143, 220, 255, 0.11),
-        transparent 30%
-      ),
-      linear-gradient(90deg, rgba(146, 220, 255, 0.06), transparent 42%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 28%);
-    opacity: 0.82;
-  }
-
-  .about-page {
-    position: relative;
-    min-height: var(--frame-height);
-    isolation: isolate;
-  }
-
-  .hud-glow {
-    position: absolute;
-    z-index: var(--z-background);
-    border-radius: var(--radius-pill);
-    filter: blur(34px);
-    opacity: 0.46;
-    pointer-events: none;
-  }
-
-  .hud-glow.left {
-    inset-block-start: 255px;
-    inset-inline-start: 92px;
-    width: 640px;
-    height: 360px;
-    background: rgba(91, 178, 219, 0.18);
-  }
-
-  .hud-glow.right {
-    inset-block-start: 162px;
-    inset-inline-end: 290px;
-    width: 560px;
-    height: 380px;
-    background: rgba(104, 195, 238, 0.11);
-  }
-
-  @media (width >= 0px) {
-    .about-page {
-      display: flex;
-      min-height: 100vh;
-      min-height: 100dvh;
-      flex-direction: column;
-      gap: 24px;
-      padding:
-        118px max(18px, env(safe-area-inset-right))
-        56px max(18px, env(safe-area-inset-left));
-    }
-
-    .hud-glow.left {
-      inset-block-start: 160px;
-      inset-inline-start: -120px;
-      width: min(82vw, 560px);
-    }
-
-    .hud-glow.right {
-      inset-block-start: 310px;
-      inset-inline-end: -190px;
-      width: min(78vw, 500px);
-    }
-  }
-
-  @media (width < 620px) {
-    .about-page {
-      gap: 18px;
-      padding-block-start: 104px;
-      padding-inline: max(12px, env(safe-area-inset-left))
-        max(12px, env(safe-area-inset-right));
-    }
-  }
-</style>
+<SiteLayout title="AndyVi — Обо мне / 36D Terminal" description="Frontend-разработчик AndyVi: подход, принципы, ключевые компетенции и опыт работы." canonical="/about" styles={["/prototype-36/assets/36d.css"]} scripts={["/prototype-36/assets/page-light.js", "/prototype-36/assets/36d.js"]} modules={["/prototype-36/assets/page-scene.js"]}>
+<SiteBackdrop />
+<SiteHeader current="about" />
+<main id="main" class="page" tabindex="-1">
+ <header class="page-head"><div class="ph-text"><h1 data-enter style="--d:.15s">Обо <span>мне</span></h1><p class="lead" data-enter style="--d:.25s">Frontend-разработчик с опытом больше 7 лет. Основной стек — Vue, Nuxt и TypeScript.</p></div>
+ <p class="about-cta" data-enter style="--d:.35s"><a class="primary" href="/contacts" style="width:max-content">Обсудить задачу <svg aria-hidden="true"><use href="#arrow"/></svg></a></p></header>
+<div class="term-slot" id="term-slot"><section class="window term" id="term" aria-labelledby="term-label"><div class="titlebar"><h2 id="term-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Терминал · профиль</h2><button class="drag-handle js-control" id="term-grip" type="button" aria-label="Переместить окно «Терминал»: стрелки двигают на 16 пикселей, с Shift на 48" aria-describedby="term-help"><span aria-hidden="true"></span></button><div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="term-body" aria-label="Свернуть: Терминал"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Терминал"><span class="max-icon" aria-hidden="true"></span></button></div></div>
+ <div class="win-body" id="term-body">
+  <div class="screen" id="screen" aria-live="polite"><ProfileBio /><ProfileSkills /><ProfileCareer /><ProfileApproach /><ProfilePrinciples /><ProfileStrengths /></div>
+  <form class="line js-only" id="line" autocomplete="off"><label for="cmd-in" class="ps">andyvi@portfolio ~ $</label><input id="cmd-in" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-describedby="hint" placeholder="введите команду или нажмите кнопку"><button type="submit" class="run">Выполнить</button></form>
+  <p class="hint js-only" id="hint">Команды: whoami, skills, experience, approach, principles, strengths, all, help, clear, reset.</p>
+  <div class="cmds js-only" role="group" aria-label="Быстрые команды"><button type="button" class="cmd" data-cmd="whoami" data-sec="who">whoami</button><button type="button" class="cmd" data-cmd="skills" data-sec="skills">skills</button><button type="button" class="cmd" data-cmd="experience" data-sec="career">experience</button><button type="button" class="cmd" data-cmd="approach" data-sec="approach">approach</button><button type="button" class="cmd" data-cmd="principles" data-sec="principles">principles</button><button type="button" class="cmd" data-cmd="strengths" data-sec="strengths">strengths</button><button type="button" class="cmd" data-cmd="all" data-sec="*">all</button></div>
+ </div></section></div>
+<p class="sr-only" id="term-help">Двойной щелчок по ручке или команда reset возвращает окно на место. Escape выходит из полного экрана.</p>
+</main>
+<SiteFooter variant="contact" />
+</SiteLayout>

@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
-import { cases } from "../data/cases.ts";
+import { caseSlugs } from "../data/case-slugs.ts";
 
 export const prerender = true;
 
 const fallbackSite = "https://andyvi.ru/";
-const canonicalRoutes = ["/", "/works", "/about", "/process", "/contacts", ...cases.map(({ slug }) => `/works/${slug}`)];
+const canonicalRoutes = ["/", "/works", "/about", "/contacts", "/prices", ...caseSlugs.filter((slug) => slug !== "autoapp").map((slug) => `/works/${slug}`)];
 
 function escapeXml(value: string): string {
   return value

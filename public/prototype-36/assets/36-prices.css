@@ -1,0 +1,41 @@
+@import url('36-pages.css');
+/* 36-prices: страница цен. Четыре перетаскиваемых окна в двух колонках. */
+.page{max-width:1440px}
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.pg-col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.price-lead{margin:0 0 16px;font-size:15.5px;line-height:1.6;color:#c3cdd7}
+.price-list{list-style:none;margin:0 0 16px;padding:0}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.price-row:first-child{border-top:0}
+.price-label{font-size:14.5px;line-height:1.45;color:#dfe6ec;min-width:0}
+.price-note{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.1px}
+.price-val{font-family:var(--mono);font-size:15px;font-weight:500;white-space:nowrap;color:var(--copper-hi);flex:none}
+.price-free{font-family:var(--mono);font-size:13px;color:#6fcf97;flex:none;white-space:nowrap}
+.price-row--free .price-label{color:#b4c0cc}
+.tags{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;padding:4px 10px;border:1px solid var(--edge);color:var(--muted)}
+.tag-icon{width:18px;height:18px;object-fit:contain;flex:none}
+.tag-icon[src$="/langgraph.svg"]{width:70px}
+.tag:has(.tag-icon[src$="/langgraph.svg"])>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tag-icon[src$="/chatgpt.svg"]{background:#fff;border-radius:3px;padding:2px;box-sizing:border-box}
+.tag-icon--generic{fill:none;stroke:#d29c78;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.price-remark{margin:0 0 20px;font-size:13px;line-height:1.5;color:var(--muted)}
+.price-cta{margin:0}
+.page .win-ctl .rows{gap:14px}
+.page .win-ctl .mark{width:32px;height:32px;font-size:16px}
+.page .win-ctl .rows h3{font-size:15.5px}
+.page .win-ctl .rows p{font-size:14px;color:#b4c0cc}
+@media (max-width:1279px){.price-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.price-row{flex-direction:column;gap:4px}}
+
+/* группы направлений, строки «по договорённости», примеры из портфолио */
+.group-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px;font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.4px;text-shadow:0 1px 14px #0a1017,0 0 3px #0a1017b3}
+.group-h span{font-family:var(--mono);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.price-grid+.group-h{margin-top:40px}
+.price-deal{font-family:var(--mono);font-size:13px;color:#aab6c2;flex:none;white-space:nowrap}
+.price-ex-h{margin:4px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+.price-ex{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.price-ex li{padding:8px 12px;border-left:2px solid var(--copper);background:#121a23;font-size:13.5px;line-height:1.5;color:#c3cdd7}
+.price-ex b{font-weight:500;color:#dfe6ec}
+.price-ex a{color:var(--copper-hi);text-underline-offset:.2em}
+@media (max-width:640px){.price-deal{white-space:normal}}
