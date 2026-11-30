@@ -47,6 +47,7 @@ jobs:
       - name: Validate and build Pages site
         env:
           PUBLIC_CONTACT_WEBHOOK_URL: ${{ github.event_name == 'push' && vars.PUBLIC_CONTACT_WEBHOOK_URL || '' }}
+          PUBLIC_SMARTCAPTCHA_SITE_KEY: ${{ github.event_name == 'push' && vars.PUBLIC_SMARTCAPTCHA_SITE_KEY || '' }}
         run: npm run validate
 
       - name: Stamp the validated artifact

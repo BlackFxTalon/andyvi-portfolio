@@ -1,6 +1,7 @@
 (() => {
   const form = document.getElementById('contact-form');
-  if (!form?.dataset.contactEndpoint) return;
+  const sitekey = form?.dataset.captchaSiteKey?.trim();
+  if (!form?.dataset.contactEndpoint || !sitekey) return;
 
   let endpoint;
   try {
@@ -13,6 +14,15 @@
   const status = document.getElementById('form-status');
   const fallback = document.getElementById('contact-fallback');
   const button = form.querySelector('[type=submit]');
+  const captchaBox = document.getElementById('contact-captcha');
+  const captchaStatus = document.getElementById('captcha-status');
+  let widgetId;
+  let token = '';
+  const captchaUnavailable = 'Проверка на роботов недоступна. Попробуйте позже или напишите напрямую.';
+  const showCaptcha = text => {
+    captchaStatus.textContent = text;
+    captchaStatus.hidden = !text;
+  };
   const controls = [...form.querySelectorAll('input,select,textarea')];
   const method = form.elements.replyMethod;
   const contact = form.elements.replyContact;
@@ -27,7 +37,7 @@
     topic: value => !topics.has(value) ? 'Выберите тему.' : '',
     replyContact: value => {
       if (method.value === 'telegram') return telegramPattern.test(value) ? '' : 'Введите имя пользователя Telegram, например @username.';
-      return value.length <= 254 && emailPattern.test(value) ? '' : 'Введите корректный email.';
+      return method.value === 'email' && value.length <= 254 && emailPattern.test(value) ? '' : 'Введите корректный email.';
     },
     message: value => value.length < 10 || value.length > 3000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value)
       ? 'Введите сообщение от 10 до 3000 символов без управляющих символов.' : '',
@@ -77,7 +87,13 @@
       return;
     }
 
-    const body = { ...values, replyMethod: method.value };
+    if (!token) {
+      showCaptcha(widgetId === undefined ? captchaUnavailable : 'Подтвердите, что вы не робот.');
+      return;
+    }
+
+    const body = { ...values, replyMethod: method.value, captchaToken: token };
+    token = '';
     button.disabled = true;
     controls.forEach(input => { input.disabled = true; });
     say('Отправляем сообщение…');
@@ -100,6 +116,10 @@
           if (Array.isArray(result.fields) && result.fields.includes(name)) show(name, 'Проверьте это поле.');
         }
         say('Проверьте данные и попробуйте ещё раз.', true);
+      } else if (response.status === 400 && result?.status === 'captcha_required') {
+        say('Проверка не прошла. Пройдите её заново и повторите отправку.', true);
+      } else if (response.status === 503 && result?.status === 'captcha_unavailable') {
+        say(captchaUnavailable, true);
       } else if (response.status === 429) {
         say('Слишком много попыток. Попробуйте позже или напишите напрямую.', true);
       } else if (result?.status === 'rejected' || response.status === 413) {
@@ -110,6 +130,8 @@
     } catch {
       say(unknown, true);
     } finally {
+      token = '';
+      try { window.smartCaptcha.reset(widgetId); } catch { showCaptcha(captchaUnavailable); }
       controls.forEach(input => { input.disabled = false; });
       button.disabled = false;
     }
@@ -119,4 +141,33 @@
   form.hidden = false;
   button.disabled = false;
   fallback.hidden = true;
+
+  const script = document.createElement('script');
+  script.src = 'https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=initContactCaptcha';
+  script.onerror = () => showCaptcha(captchaUnavailable);
+  window.initContactCaptcha = () => {
+    try {
+      const captcha = window.smartCaptcha;
+      widgetId = captcha.render(captchaBox, { sitekey, hl: 'ru' });
+      captcha.subscribe(widgetId, 'success', value => {
+        token = button.disabled ? '' : value;
+        showCaptcha('');
+      });
+      captcha.subscribe(widgetId, 'token-expired', () => {
+        token = '';
+        showCaptcha('Проверка истекла. Подтвердите её заново.');
+      });
+      for (const event of ['network-error', 'javascript-error']) {
+        captcha.subscribe(widgetId, event, () => {
+          token = '';
+          showCaptcha(captchaUnavailable);
+        });
+      }
+    } catch {
+      widgetId = undefined;
+      token = '';
+      showCaptcha(captchaUnavailable);
+    }
+  };
+  document.head.append(script);
 })();

@@ -1,4 +1,4 @@
-@import url('36-pages.css');
+@import url('36-pages.css?v=smartcaptcha');
 
 .projects-page .page-head{margin-bottom:28px}
 .projects-page .page-head .lead{background:linear-gradient(90deg,#0a1017e8 76%,#0a101700);padding-block:3px}
@@ -10,30 +10,9 @@ body:has(.projects-page) .menubar nav a[aria-current=location]::after{transform:
 .project-filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;gap:15px;align-items:end}
 .project-field{display:grid;gap:7px;min-width:0}
 .project-field span,.project-type,.project-figure small,.project-count{font:12px/1.4 var(--mono);color:var(--muted)}
-.project-field input,.project-field select,.project-reset{width:100%;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:0;background:#0a1017;color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;color-scheme:dark}
+.project-field input,.project-reset{width:100%;min-width:0;min-height:44px;border:1px solid var(--edge);border-radius:0;background:#0a1017;color:var(--ink);font:inherit;font-size:14px;padding:8px 10px;color-scheme:dark}
 .project-field input::placeholder{color:var(--muted)}
-.project-field :is(input,select):focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
-.project-field select{appearance:none;cursor:pointer;padding:8px 52px 8px 13px;border-left:2px solid #93674d;font-weight:500;transition:border-color .18s,background-color .18s,box-shadow .18s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23efa97c' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='m4 6.5 4 4 4-4'/%3E%3C/svg%3E") right 13px center/16px 16px no-repeat,linear-gradient(#2c3744,#2c3744) right 42px center/1px 24px no-repeat,linear-gradient(110deg,#1c222b,#101821)}
-.project-field select:hover{border-color:var(--copper);box-shadow:inset 0 -1px 0 #93674d66}
-@supports (appearance:base-select) and selector(::picker(select)){
- .project-field select,.project-field select::picker(select){appearance:base-select}
- .project-field select{padding:0 0 0 13px;align-items:center;background:linear-gradient(110deg,#1c222b,#101821)}
- .project-field select::picker-icon{content:'';flex:none;align-self:stretch;margin-left:auto;inline-size:42px;border-left:1px solid #2c3744;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23efa97c' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='m4 6.5 4 4 4-4'/%3E%3C/svg%3E") center/16px 16px no-repeat;transition:background-color .18s,border-color .18s}
- .project-field select:hover::picker-icon{background-color:#211914}
- .project-field select:open{border-color:var(--copper);background:#1d1b1c;box-shadow:inset 0 -2px 0 var(--copper)}
- .project-field select:open::picker-icon{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230a1017' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='m4 9.5 4-4 4 4'/%3E%3C/svg%3E") center/16px 16px no-repeat var(--copper-hi);border-left-color:var(--copper-hi)}
- .project-field select::picker(select){margin-block:6px;padding:0;max-block-size:min(55dvh,24rem);border:1px solid #93674d;border-top:2px solid var(--copper);border-radius:0;background:linear-gradient(180deg,#141d28,#0e151d);color:var(--ink);box-shadow:0 18px 36px #05080de0,0 0 0 1px #05080d99;opacity:0;translate:0 -8px;transition:opacity .16s ease,translate .16s ease,overlay .16s allow-discrete,display .16s allow-discrete}
- .project-field select::picker(select):popover-open{opacity:1;translate:0 0}
- @starting-style{.project-field select::picker(select):popover-open{opacity:0;translate:0 -8px}}
- .project-field option{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px 8px 12px;color:#c9d3df;font:inherit;font-size:14px;cursor:pointer;border-bottom:1px solid #1d2733;box-shadow:inset 3px 0 0 transparent;transition:background-color .12s,color .12s,box-shadow .12s}
- .project-field option:last-of-type{border-bottom:0}
- .project-field option:is(:hover,:focus-visible){background:#1f2b39;color:#fff;box-shadow:inset 3px 0 0 #956b51;outline:0}
- .project-field option:checked{background:#271f1b;color:var(--copper-hi);box-shadow:inset 3px 0 0 var(--copper)}
- .project-field option:checked:is(:hover,:focus-visible){background:#31251e}
- .project-field option::checkmark{order:1;margin-left:auto;color:var(--copper-hi);font-size:14px}
- @media(prefers-reduced-motion:reduce){.project-field select::picker(select),.project-field select::picker-icon,.project-field option{transition:none}}
-}
-@media(forced-colors:active){.project-field select{appearance:auto;background:Field}}
+.project-field input:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
 .project-reset{background:#18222e;color:var(--ink)}
 .project-reset:hover:not(:disabled){border-color:var(--copper);color:var(--copper-hi)}
 .project-reset:disabled{opacity:.65;cursor:default}

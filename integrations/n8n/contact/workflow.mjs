@@ -6,7 +6,7 @@ const allowed = ['name', 'topic', 'replyMethod', 'replyContact', 'message'];
 const invalid = (fields = [], code = 400) => [{ json: { valid: false, code, response: { status: 'invalid', fields } } }];
 if (!body || typeof body !== 'object' || Array.isArray(body)) return invalid();
 if (Buffer.byteLength(JSON.stringify(body), 'utf8') > 16384) return invalid([], 413);
-if (Object.keys(body).some(key => !allowed.includes(key))) return invalid();
+if (Object.keys(body).some(key => key !== 'captchaToken' && !allowed.includes(key))) return invalid();
 const values = Object.fromEntries(allowed.map(key => [key, typeof body[key] === 'string' ? body[key].trim() : '']));
 const { name, topic, replyMethod, replyContact } = values;
 const message = values.message.replace(/\r\n?/g, '\n');
@@ -20,6 +20,10 @@ if (!(replyMethod === 'email' && replyContact.length <= 254 && email.test(replyC
     !(replyMethod === 'telegram' && telegram.test(replyContact))) fields.push('replyContact');
 if (message.length < 10 || message.length > 3000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(message)) fields.push('message');
 if (fields.length) return invalid(fields);
+const captchaToken = body.captchaToken;
+if (typeof captchaToken !== 'string' || !/^[\x21-\x7e]{1,4096}$/.test(captchaToken)) {
+  return [{ json: { valid: false, code: 400, response: { status: 'captcha_required' } } }];
+}
 const reference = 'PORT-' + $execution.id;
 const replyTo = replyMethod === 'email' ? replyContact : '';
 const contact = replyTo || '@' + replyContact.replace(/^@/, '');
@@ -27,6 +31,15 @@ const text = ['Обращение ' + reference, 'Тема: ' + topics.get(topic
   'Ответить (' + (replyTo ? 'Email' : 'Telegram') + '): ' + contact, '', message].join('\n');
 if (text.length > 4096) return invalid(['message']);
 return [{ json: { valid: true, reference, replyTo, subject: reference + ' · ' + topics.get(topic), text } }];`;
+
+const assessCaptcha = `const result = $input.first().json;
+const { status, host } = result.body ?? {};
+if (result.statusCode === 200 && status === 'ok' && typeof host === 'string' && host.trim()) {
+  return [{ json: { verified: true } }];
+}
+const rejected = result.statusCode === 200 && status === 'failed';
+return [{ json: { verified: false, code: rejected ? 400 : 503,
+  response: { status: rejected ? 'captcha_required' : 'captcha_unavailable' } } }];`;
 
 const summarize = `const reference = $('Validate contact').first().json.reference;
 const outcome = result => {
@@ -91,10 +104,24 @@ export const workflow = {
     code("Validate contact", validate, [220, 0]),
     node("Valid request?", "if", 2.2, { conditions: { options: { typeValidation: "strict", version: 2, caseSensitive: true },
       conditions: [{ id: "validated", leftValue: "={{ $json.valid }}", rightValue: "", operator: { type: "boolean", operation: "true", singleValue: true } }], combinator: "and" }, options: {} }, [440, 0]),
-    call("Call SMTP transport", "smtp", [660, -100]),
-    call("Call Telegram transport", "telegram", [880, -100]),
-    code("Resolve delivery", summarize, [1100, -100]),
-    response("Reply with delivery result", [1320, -100]),
+    node("Check SmartCaptcha", "httpRequest", 4.2, {
+      method: "POST", url: "https://smartcaptcha.cloud.yandex.ru/validate",
+      authentication: "genericCredentialType", genericAuthType: "httpCustomAuth",
+      // Keep an object body so n8n Custom Auth merges its secret before Axios form-encodes it.
+      sendBody: true, contentType: "json", specifyBody: "keypair",
+      sendHeaders: true, headerParameters: { parameters: [{ name: "Content-Type", value: "application/x-www-form-urlencoded" }] },
+      bodyParameters: { parameters: [{ name: "token", value: `={{ ${body("Contact ingress")}.captchaToken }}` }] },
+      options: { timeout: 3000, redirect: { redirect: { followRedirects: false } },
+        response: { response: { fullResponse: true, neverError: true, responseFormat: "json" } } },
+    }, [660, -100], { onError: "continueRegularOutput" }),
+    code("Assess SmartCaptcha", assessCaptcha, [880, -100]),
+    node("Verified captcha?", "if", 2.2, { conditions: { options: { typeValidation: "strict", version: 2, caseSensitive: true },
+      conditions: [{ id: "verified", leftValue: "={{ $json.verified }}", rightValue: "", operator: { type: "boolean", operation: "true", singleValue: true } }], combinator: "and" }, options: {} }, [1100, -100]),
+    response("Reply with captcha result", [1320, 120]),
+    call("Call SMTP transport", "smtp", [1320, -100]),
+    call("Call Telegram transport", "telegram", [1540, -100]),
+    code("Resolve delivery", summarize, [1760, -100]),
+    response("Reply with delivery result", [1980, -100]),
     response("Reply with validation result", [660, 120]),
     webhook("SMTP ingress", `${helperPrefix}smtp`, [0, 400], true),
     node("Send complete email", "emailSend", 2.1, { operation: "send", fromEmail: "sender@example.invalid", toEmail: "andyv@inbox.ru",
@@ -113,7 +140,9 @@ export const workflow = {
   ],
   connections: {
     ...chain("Contact ingress", "Validate contact", "Valid request?"),
-    "Valid request?": { main: [connected("Call SMTP transport"), connected("Reply with validation result")] },
+    "Valid request?": { main: [connected("Check SmartCaptcha"), connected("Reply with validation result")] },
+    ...chain("Check SmartCaptcha", "Assess SmartCaptcha", "Verified captcha?"),
+    "Verified captcha?": { main: [connected("Call SMTP transport"), connected("Reply with captcha result")] },
     ...chain("Call SMTP transport", "Call Telegram transport", "Resolve delivery", "Reply with delivery result"),
     ...chain("SMTP ingress", "Send complete email", "Read SMTP outcome", "Reply from SMTP transport"),
     ...chain("Telegram ingress", "Send complete Telegram message", "Read Telegram outcome", "Reply from Telegram transport"),
