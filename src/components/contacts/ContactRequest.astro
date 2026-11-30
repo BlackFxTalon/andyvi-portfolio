@@ -1,8 +1,9 @@
 ---
 const endpoint = import.meta.env.PUBLIC_CONTACT_WEBHOOK_URL ?? "";
+const captchaSiteKey = import.meta.env.PUBLIC_SMARTCAPTCHA_SITE_KEY ?? "";
 ---
 <section class="window win-ctl" id="request" aria-labelledby="request-label"><div class="titlebar"><h2 id="request-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Написать мне</h2><button class="drag-handle js-control" type="button" data-grip aria-label="Переместить окно «Написать мне»: стрелки двигают на 16 пикселей, с Shift на 48"><span aria-hidden="true"></span></button><div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="request-body" aria-label="Свернуть: Написать мне"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Написать мне"><span class="max-icon" aria-hidden="true"></span></button></div></div><div class="win-body" id="request-body"><p class="form-lead" id="contact-fallback">Чтобы связаться со мной, <a href="#channels">напишите напрямую</a>.</p>
-  <form id="contact-form" method="post" data-contact-endpoint={endpoint} aria-describedby="privacy-note" hidden>
+  <form id="contact-form" method="post" data-contact-endpoint={endpoint} data-captcha-site-key={captchaSiteKey} aria-describedby="privacy-note" hidden>
     <p class="form-lead">Расскажите о проекте, вакансии или другой задаче. Если есть сайт или макет, добавьте ссылку.</p>
     <p class="form-status" id="form-status" role="status" aria-atomic="true" hidden></p>
     <div class="form-grid">
@@ -13,7 +14,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_WEBHOOK_URL ?? "";
       </div>
       <div class="field" data-field="topic">
         <label for="f-topic">Тема</label>
-        <select id="f-topic" name="topic" required aria-describedby="e-topic">
+        <select class="site-select" id="f-topic" name="topic" required aria-describedby="e-topic">
           <option value="">Выберите тему</option>
           <option value="project">Проект</option>
           <option value="vacancy">Вакансия</option>
@@ -25,7 +26,7 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_WEBHOOK_URL ?? "";
     <div class="form-grid">
       <div class="field">
         <label for="f-reply-method">Как вам ответить?</label>
-        <select id="f-reply-method" name="replyMethod">
+        <select class="site-select" id="f-reply-method" name="replyMethod">
           <option value="email">Email</option>
           <option value="telegram">Telegram</option>
         </select>
@@ -43,6 +44,9 @@ const endpoint = import.meta.env.PUBLIC_CONTACT_WEBHOOK_URL ?? "";
       <p class="err" id="e-message" hidden></p>
     </div>
     <p class="form-lead" id="privacy-note">Я использую указанный контакт, чтобы ответить на обращение. Полные копии сообщения отправляются мне на почту и в закрытую группу Telegram.</p>
+    <p class="hint">Проверку на роботов выполняет Yandex SmartCaptcha.</p>
+    <div id="contact-captcha"></div>
+    <p class="err" id="captcha-status" role="status" hidden></p>
     <button class="primary" type="submit" disabled><span>Отправить сообщение</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </form>
 </div></section>

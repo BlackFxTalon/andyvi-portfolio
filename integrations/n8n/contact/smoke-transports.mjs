@@ -9,10 +9,25 @@ httpServer(async (req, res) => {
   if (req.url === "/captures") return res.end(JSON.stringify(captured));
   const chunks = [];
   for await (const part of req) chunks.push(part);
-  const data = JSON.parse(Buffer.concat(chunks).toString() || "{}");
+  const raw = Buffer.concat(chunks).toString();
+  if (req.url === "/validate") {
+    captured.captchaRequests++;
+    const form = new URLSearchParams(raw);
+    if (req.method !== "POST" || !req.headers["content-type"]?.startsWith("application/x-www-form-urlencoded") ||
+        form.size !== 2 || form.get("token") !== "fixture+token/=" || form.get("secret") !== "fixture-secret+value") {
+      res.writeHead(422);
+      return res.end("{}");
+    }
+    if (scenario.captcha === "stall") return;
+    if (scenario.captcha === "malformed") return res.end("not JSON");
+    if (scenario.captcha === "unavailable") { res.writeHead(503); return res.end("{}"); }
+    if (scenario.captcha === "reject") return res.end(JSON.stringify({ status: "failed" }));
+    return res.end(JSON.stringify({ status: "ok", host: "portfolio.example.test" }));
+  }
+  const data = JSON.parse(raw || "{}");
   if (req.url === "/scenario") {
     scenario = data;
-    captured = { smtpConnections: 0, telegramRequests: 0 };
+    captured = { captchaRequests: 0, smtpConnections: 0, telegramRequests: 0 };
     return res.end("{}");
   }
   if (req.url !== "/bottest-token/sendMessage") { res.writeHead(404); return res.end("{}"); }

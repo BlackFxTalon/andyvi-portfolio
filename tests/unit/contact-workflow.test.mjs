@@ -4,7 +4,7 @@ import test from "node:test";
 import vm from "node:vm";
 import { workflow } from "../../integrations/n8n/contact/workflow.mjs";
 
-const example = { name: "Иван", topic: "project", replyMethod: "email", replyContact: "ivan@example.test", message: "Хочу обсудить задачу." };
+const example = { name: "Иван", topic: "project", replyMethod: "email", replyContact: "ivan@example.test", message: "Хочу обсудить задачу.", captchaToken: "fixture+token/=" };
 const reference = "PORT-312";
 const run = (name, input, nodes = {}) => {
   const node = workflow.nodes.find(node => node.name === name);
@@ -25,7 +25,7 @@ test("n8n export matches the source and is inactive with no credentials or execu
   const webhooks = exported.nodes.filter(node => node.type.endsWith(".webhook"));
   assert.equal(webhooks.length, 3);
   for (const node of webhooks.slice(1)) assert.equal(node.parameters.authentication, "headerAuth");
-  for (const node of exported.nodes.filter(node => node.type.endsWith(".httpRequest"))) {
+  for (const node of exported.nodes.filter(node => node.name.startsWith("Call "))) {
     assert.match(node.parameters.url, /^http:\/\/127\.0\.0\.1:5678\/webhook\/portfolio-contact-internal-v1-/);
     assert.equal(node.parameters.options.timeout, 6500);
     assert.equal(node.onError, "continueRegularOutput");
@@ -46,6 +46,37 @@ test("server rejects invalid fields, unrecognized keys, malformed objects and ov
     [[], []],
   ]) assert.deepEqual(validate(body), { valid: false, code: 400, response: { status: "invalid", fields } });
   assert.equal(validate({ ...example, message: "я".repeat(9000) }).code, 413);
+});
+
+test("SmartCaptcha gates both transports and sends only the verification token with a credential", () => {
+  const captcha = workflow.nodes.find(node => node.name === "Check SmartCaptcha");
+  assert.equal(captcha.parameters.url, "https://smartcaptcha.cloud.yandex.ru/validate");
+  assert.equal(captcha.parameters.method, "POST");
+  assert.equal(captcha.parameters.genericAuthType, "httpCustomAuth");
+  assert.equal(captcha.parameters.options.timeout, 3000);
+  assert.equal(captcha.parameters.options.redirect.redirect.followRedirects, false);
+  assert.deepEqual(captcha.parameters.bodyParameters.parameters, [{ name: "token", value: "={{ $('Contact ingress').first().json.body.captchaToken }}" }]);
+  const outputs = name => workflow.connections[name].main.map(branch => branch.map(connection => connection.node));
+  assert.deepEqual(outputs("Valid request?"), [["Check SmartCaptcha"], ["Reply with validation result"]]);
+  assert.deepEqual(outputs("Check SmartCaptcha"), [["Assess SmartCaptcha"]]);
+  assert.deepEqual(outputs("Assess SmartCaptcha"), [["Verified captcha?"]]);
+  assert.deepEqual(outputs("Verified captcha?"), [["Call SMTP transport"], ["Reply with captcha result"]]);
+  assert.deepEqual(outputs("Call SMTP transport"), [["Call Telegram transport"]]);
+  assert.ok(!Object.hasOwn(validate(example), "captchaToken"));
+});
+
+test("missing, rejected, malformed and unavailable captcha results fail closed", () => {
+  const required = { code: 400, response: { status: "captcha_required" } };
+  for (const captchaToken of [undefined, "", " ", "token\n", {}, "x".repeat(4097)]) {
+    assert.deepEqual(validate({ ...example, captchaToken }), { valid: false, ...required });
+  }
+  const assess = result => run("Assess SmartCaptcha", result);
+  assert.deepEqual(assess({ statusCode: 200, body: { status: "ok", host: "example.test" } }), { verified: true });
+  assert.deepEqual(assess({ statusCode: 200, body: { status: "failed", message: "Invalid or expired Token." } }), { verified: false, ...required });
+  for (const result of [{ error: "timeout" }, { statusCode: 500, body: { status: "ok", host: "example.test" } },
+    { statusCode: 200, body: "bad JSON" }, { statusCode: 200, body: { status: "ok", host: "" } }]) {
+    assert.deepEqual(assess(result), { verified: false, code: 503, response: { status: "captcha_unavailable" } });
+  }
 });
 
 test("full Unicode payload stays below the Telegram limit and email is Reply-To only", () => {

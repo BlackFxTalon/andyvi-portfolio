@@ -8,7 +8,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { workflow } from "./workflow.mjs";
 
-// Local test only: throwaway containers, isolated bridge, fake SMTP/Telegram.
+// Local test only: throwaway containers, isolated bridge, fake SmartCaptcha/SMTP/Telegram.
 const id = `portfolio-contact-${process.pid}`;
 const n8n = `${id}-n8n`;
 const runners = `${id}-runners`;
@@ -63,10 +63,14 @@ try {
   const headers = credential("SmokeHeaderCred1", "Smoke Header", "httpHeaderAuth", { name: "X-Test-Transport", value: secret() });
   const smtp = credential("SmokeEmailCred01", "Smoke SMTP", "smtp", { host: "fake", port: 2525, secure: false });
   const telegram = credential("SmokeTeleCred001", "Smoke Telegram", "telegramApi", { accessToken: "test-token", baseUrl: fake });
+  const captcha = credential("SmokeCaptcha0001", "Smoke SmartCaptcha", "httpCustomAuth", { json: JSON.stringify({ body: { secret: "fixture-secret+value" } }) });
   const bound = structuredClone(workflow);
   bound.id = workflowId;
   for (const node of bound.nodes) {
-    if (node.parameters.authentication || node.parameters.genericAuthType) {
+    if (node.name === "Check SmartCaptcha") {
+      node.credentials = { httpCustomAuth: { id: captcha.id, name: captcha.name } };
+      node.parameters.url = `${fake}/validate`;
+    } else if (node.parameters.authentication) {
       node.credentials = { httpHeaderAuth: { id: headers.id, name: headers.name } };
     }
     if (node.name === "Send complete email") {
@@ -79,7 +83,7 @@ try {
       node.parameters.chatId = "1234";
     }
   }
-  fixture("smoke-credentials", [headers, smtp, telegram]);
+  fixture("smoke-credentials", [headers, smtp, telegram, captcha]);
   fixture("smoke-workflow", [bound]);
   docker("exec", n8n, "n8n", "import:credentials", "--input=/tmp/smoke-credentials.json");
   docker("exec", n8n, "n8n", "import:workflow", "--input=/tmp/smoke-workflow.json");
@@ -89,7 +93,7 @@ try {
   start(runners, "-e", `N8N_RUNNERS_AUTH_TOKEN=${token}`, "-e", "N8N_RUNNERS_TASK_BROKER_URI=http://app:5679", "n8nio/runners:2.49.8");
 
   const url = `${app}/webhook/portfolio-contact-v1`;
-  const payload = { name: "Fixture", topic: "vacancy", replyMethod: "email", replyContact: "visitor@example.test", message: "Literal <tag> & _closing_ [link] plain text." };
+  const payload = { name: "Fixture", topic: "vacancy", replyMethod: "email", replyContact: "visitor@example.test", message: "Literal <tag> & _closing_ [link] plain text.", captchaToken: "fixture+token/=" };
   request(`${fake}/scenario`, "POST", {});
   const rejectedInput = request(url, "POST", { ...payload, toEmail: "override@example.test" });
   assert.deepEqual(rejectedInput, { status: 400, body: { status: "invalid", fields: [] } });
@@ -99,8 +103,15 @@ try {
     const attempt = request(`${app}/webhook/portfolio-contact-internal-v1-${channel}`, "POST", payload);
     assert.ok([401, 403].includes(attempt.status), `${channel} must require header auth`);
   }
-  assert.deepEqual(request(`${fake}/captures`).body, { smtpConnections: 0, telegramRequests: 0 });
-  console.log("Invalid and unauthorized submissions did not call either transport");
+  assert.deepEqual(request(url, "POST", { ...payload, captchaToken: undefined }), { status: 400, body: { status: "captcha_required" } });
+  assert.deepEqual(request(`${fake}/captures`).body, { captchaRequests: 0, smtpConnections: 0, telegramRequests: 0 });
+  for (const [captcha, status, response] of [["reject", 400, "captcha_required"], ["unavailable", 503, "captcha_unavailable"],
+    ["malformed", 503, "captcha_unavailable"], ["stall", 503, "captcha_unavailable"]]) {
+    request(`${fake}/scenario`, "POST", { captcha });
+    assert.deepEqual(request(url, "POST", payload), { status, body: { status: response } });
+    assert.deepEqual(request(`${fake}/captures`).body, { captchaRequests: 1, smtpConnections: 0, telegramRequests: 0 });
+  }
+  console.log("Invalid, unauthorized and unverified submissions did not call either transport");
 
   for (const [label, smtp, telegram, status, response] of [
     ["both accept", "accept", "accept", 200, "accepted"],
@@ -116,6 +127,7 @@ try {
     assert.equal(actual.body.status, response, label);
     assert.match(actual.body.reference, /^PORT-\d+$/);
     const received = request(`${fake}/captures`).body;
+    assert.equal(received.captchaRequests, 1, label);
     assert.equal(received.smtpConnections, 1, label);
     assert.equal(received.telegramRequests, 1, label);
     assert.equal(received.telegram.chat_id, "1234", label);

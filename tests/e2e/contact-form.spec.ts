@@ -2,18 +2,44 @@ import type { Page, Route } from "@playwright/test";
 import { expect, portfolioPath, test } from "./support/portfolio";
 
 const endpoint = "https://contact-endpoint.test/webhook/portfolio-contact-v1";
+const captchaScript = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=initContactCaptcha";
+const captcha = (page: Page) => page.getByRole("button", { name: "Проверка (тест)" });
+const captchaStatus = (page: Page) => page.locator("#captcha-status");
 const submit = (page: Page) => page.getByRole("button", { name: "Отправить сообщение" });
 const status = (page: Page) => page.locator("#form-status");
 const text = "Хочу обсудить frontend-разработку.";
 
-async function visit(page: Page, baseURL: string | undefined, configured = true) {
+async function visit(page: Page, baseURL: string | undefined, config = { endpoint: true, key: true, script: true }) {
+  await page.route(captchaScript, route => config.script ? route.fulfill({ contentType: "application/javascript", body: `
+    const listeners = {};
+    let count = 0;
+    window.smartCaptcha = {
+      render(container, options) {
+        if (options.sitekey !== 'fixture-site-key') throw new Error('Missing site key');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Проверка (тест)';
+        button.onclick = () => listeners.success('fixture-token-' + ++count);
+        container.append(button);
+        return 0;
+      },
+      subscribe(id, event, callback) { listeners[event] = callback; },
+      reset(id) { document.querySelector('#contact-captcha').dataset.reset = String(count); }
+    };
+    window.expireCaptcha = () => listeners['token-expired']();
+    window.initContactCaptcha();
+  ` }) : route.abort());
   const path = portfolioPath(baseURL, "/contacts");
   await page.route(url => url.pathname.replace(/\/$/, "") === path, async route => {
     const response = await route.fetch();
     const html = await response.text();
     const endpointAttribute = /\bdata-contact-endpoint(?:="[^"]*")?(?=\s|>)/;
     expect(html).toMatch(endpointAttribute);
-    await route.fulfill({ response, body: html.replace(endpointAttribute, `data-contact-endpoint="${configured ? endpoint : ""}"`) });
+    const siteKeyAttribute = /\bdata-captcha-site-key(?:="[^"]*")?(?=\s|>)/;
+    expect(html).toMatch(siteKeyAttribute);
+    await route.fulfill({ response, body: html
+      .replace(endpointAttribute, `data-contact-endpoint="${config.endpoint ? endpoint : ""}"`)
+      .replace(siteKeyAttribute, `data-captcha-site-key="${config.key ? "fixture-site-key" : ""}"`) });
   });
   await page.goto(path);
 }
@@ -36,11 +62,14 @@ async function mock(page: Page, handler: (route: Route) => Promise<void>) {
 
 const respond = (route: Route, status: number, json: unknown) => route.fulfill({ status, json, headers: { "access-control-allow-origin": "*" } });
 
-test("unconfigured build keeps the form off and shows direct contacts", async ({ page, baseURL }) => {
-  await visit(page, baseURL, false);
-  await expect(submit(page)).toHaveCount(0);
-  await expect(page.locator("#channels a.channel")).toHaveCount(3);
-});
+for (const [key, endpoint] of [[true, false], [false, true]] as const) {
+  test(`incomplete config keeps direct contacts (key=${key}, endpoint=${endpoint})`, async ({ page, baseURL }) => {
+    await visit(page, baseURL, { key, endpoint, script: false });
+    await expect(submit(page)).toHaveCount(0);
+    await expect(page.locator("#channels a.channel")).toHaveCount(3);
+    await expect(page.locator(`script[src="${captchaScript}"]`)).toHaveCount(0);
+  });
+}
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
@@ -51,6 +80,32 @@ test.describe("without JavaScript", () => {
       await expect(page.locator("#channels").getByRole("link", { name: label })).toBeVisible();
     }
   });
+});
+
+test("contact dropdowns use the catalog styling on desktop and mobile", async ({ page, baseURL }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const styles = () => page.getByRole("combobox").evaluateAll(elements => elements.map(element => {
+      const select = getComputedStyle(element);
+      return [select.appearance, select.minHeight, select.fontSize, select.paddingInlineStart,
+        select.backgroundImage, select.borderLeftWidth, select.borderLeftColor, select.colorScheme];
+    }));
+    await page.goto(portfolioPath(baseURL, "/works"));
+    await expect(page.getByRole("combobox")).toHaveCount(2);
+    const catalogStyles = await styles();
+    expect(catalogStyles[0]?.[4]).toContain("linear-gradient");
+    await visit(page, baseURL);
+    await expect(page.getByRole("combobox")).toHaveCount(2);
+    expect(await styles()).toEqual(catalogStyles);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (await page.evaluate(() => CSS.supports("appearance: base-select") && CSS.supports("selector(::picker(select))"))) {
+      const topic = page.getByRole("combobox", { name: "Тема", exact: true });
+      await topic.click();
+      await expect(page.locator("#f-topic:open")).toBeVisible();
+      await topic.getByRole("option", { name: "Вакансия" }).click();
+      await expect(topic).toHaveValue("vacancy");
+    }
+  }
 });
 
 test("validates the selected reply method without a network request", async ({ page, baseURL }) => {
@@ -74,12 +129,13 @@ test("submits the selected contact once, blocks double submit and clears only on
   await mock(page, async route => {
     requests++;
     expect(route.request().method()).toBe("POST");
-    expect(route.request().postDataJSON()).toEqual({ name: "Иван", topic: "vacancy", replyMethod: "telegram", replyContact: "@ivan_dev", message: text });
+    expect(route.request().postDataJSON()).toEqual({ name: "Иван", topic: "vacancy", replyMethod: "telegram", replyContact: "@ivan_dev", message: text, captchaToken: "fixture-token-1" });
     await gate;
     await respond(route, 200, { status: "accepted", reference: "PORT-42" });
   });
   await visit(page, baseURL);
   await fill(page, "telegram");
+  await captcha(page).click();
   try {
     await submit(page).click();
     await expect(status(page)).toContainText("Отправляем");
@@ -94,7 +150,49 @@ test("submits the selected contact once, blocks double submit and clears only on
   expect(requests).toBe(1);
 });
 
+test("requires a fresh captcha after expiration and a rejected submission", async ({ page, baseURL }) => {
+  const tokens: string[] = [];
+  await mock(page, async route => {
+    tokens.push(route.request().postDataJSON().captchaToken);
+    if (tokens.length === 1) await respond(route, 400, { status: "captcha_required" });
+    else await respond(route, 200, { status: "accepted", reference: "PORT-43" });
+  });
+  await visit(page, baseURL);
+  await fill(page);
+  await submit(page).click();
+  await expect(captchaStatus(page)).toContainText("Подтвердите");
+  await captcha(page).click();
+  await page.evaluate(() => Reflect.get(window, "expireCaptcha")());
+  await expect(captchaStatus(page)).toContainText("истекла");
+  await submit(page).click();
+  expect(tokens).toEqual([]);
+  await captcha(page).click();
+  await submit(page).click();
+  await expect(status(page)).toContainText("Пройдите её заново");
+  await expect(page.locator("#contact-captcha")).toHaveAttribute("data-reset", "2");
+  await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue(text);
+  await submit(page).click();
+  expect(tokens).toEqual(["fixture-token-2"]);
+  await captcha(page).click();
+  await submit(page).click();
+  await expect(status(page)).toContainText("PORT-43");
+  expect(tokens).toEqual(["fixture-token-2", "fixture-token-3"]);
+});
+
+test("blocked captcha script offers direct contacts without sending the draft", async ({ page, baseURL }) => {
+  let attempts = 0;
+  await mock(page, async route => { attempts++; await respond(route, 400, {}); });
+  await visit(page, baseURL, { endpoint: true, key: true, script: false });
+  await fill(page);
+  await submit(page).click();
+  await expect(captchaStatus(page)).toContainText("Проверка на роботов недоступна");
+  await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue(text);
+  await expect(page.locator("#channels a.channel")).toHaveCount(3);
+  expect(attempts).toBe(0);
+});
+
 for (const scenario of [
+  { name: "captcha provider unavailable", code: 503, json: { status: "captcha_unavailable" }, copy: "Проверка на роботов недоступна" },
   { name: "both channels reject", code: 503, json: { status: "rejected" }, copy: "Не удалось отправить" },
   { name: "unknown transport outcome", code: 504, json: { status: "unknown" }, copy: "Не удалось подтвердить" },
   { name: "generic n8n HTTP 200", code: 200, json: { message: "Workflow was started" }, copy: "Не удалось подтвердить" },
@@ -110,6 +208,7 @@ for (const scenario of [
     });
     await visit(page, baseURL);
     await fill(page);
+    await captcha(page).click();
     await submit(page).click();
     await expect(status(page)).toContainText(scenario.copy);
     await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue(text);
