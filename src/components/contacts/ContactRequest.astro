@@ -47,6 +47,10 @@ const captchaSiteKey = import.meta.env.PUBLIC_SMARTCAPTCHA_SITE_KEY ?? "";
     <p class="hint">Проверку на роботов выполняет Yandex SmartCaptcha.</p>
     <div id="contact-captcha"></div>
     <p class="err" id="captcha-status" role="status" hidden></p>
-    <button class="primary" type="submit" disabled><span>Отправить сообщение</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="primary" type="submit" disabled>
+      <span>Отправить сообщение</span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+      <span class="contact-submit-loader" aria-hidden="true"></span>
+    </button>
   </form>
 </div></section>
