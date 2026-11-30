@@ -6,6 +6,7 @@ const captchaScript = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=on
 const captcha = (page: Page) => page.getByRole("button", { name: "Проверка (тест)" });
 const captchaStatus = (page: Page) => page.locator("#captcha-status");
 const submit = (page: Page) => page.getByRole("button", { name: "Отправить сообщение" });
+const submitLoader = (page: Page) => submit(page).locator(".contact-submit-loader");
 const status = (page: Page) => page.locator("#form-status");
 const text = "Хочу обсудить frontend-разработку.";
 
@@ -82,8 +83,8 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("contact dropdowns use the catalog styling on desktop and mobile", async ({ page, baseURL }) => {
-  for (const width of [1440, 390]) {
+test("contact form aligns controls and spaces the captcha on desktop, tablet and mobile", async ({ page, baseURL }) => {
+  for (const width of [1440, 820, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const styles = () => page.getByRole("combobox").evaluateAll(elements => elements.map(element => {
       const select = getComputedStyle(element);
@@ -97,6 +98,17 @@ test("contact dropdowns use the catalog styling on desktop and mobile", async ({
     await visit(page, baseURL);
     await expect(page.getByRole("combobox")).toHaveCount(2);
     expect(await styles()).toEqual(catalogStyles);
+    await expect(captcha(page)).toBeVisible();
+    const heights = await page.locator("#contact-form .form-grid :is(input, select)")
+      .evaluateAll(controls => controls.map(control => control.getBoundingClientRect().height));
+    expect.soft(heights, `control heights at ${width}px`).toEqual([48, 48, 48, 48]);
+    const gaps = await page.locator("#contact-captcha").evaluate(widget => {
+      const box = widget.getBoundingClientRect();
+      const hint = widget.previousElementSibling!.getBoundingClientRect();
+      const submit = widget.parentElement!.querySelector('[type="submit"]')!.getBoundingClientRect();
+      return [box.top - hint.bottom, submit.top - box.bottom];
+    });
+    expect.soft(gaps, `captcha spacing at ${width}px`).toEqual([12, 16]);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (await page.evaluate(() => CSS.supports("appearance: base-select") && CSS.supports("selector(::picker(select))"))) {
       const topic = page.getByRole("combobox", { name: "Тема", exact: true });
@@ -136,10 +148,17 @@ test("submits the selected contact once, blocks double submit and clears only on
   await visit(page, baseURL);
   await fill(page, "telegram");
   await captcha(page).click();
+  await expect(submitLoader(page)).toBeHidden();
   try {
     await submit(page).click();
     await expect(status(page)).toContainText("Отправляем");
     await expect(submit(page)).toBeDisabled();
+    await expect(submitLoader(page)).toBeVisible();
+    const animation = () => submitLoader(page).evaluate(element => getComputedStyle(element, "::before").animationName);
+    await expect.poll(animation).toBe("contact-send-signal");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(animation).toBe("none");
+    await expect(submitLoader(page)).toBeVisible();
     await page.locator("#contact-form").evaluate((node: HTMLFormElement) => node.requestSubmit());
   } finally {
     release();
@@ -147,6 +166,7 @@ test("submits the selected contact once, blocks double submit and clears only on
   await expect(status(page)).toContainText("Сообщение отправлено. Номер обращения: PORT-42.");
   await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue("");
   await expect(submit(page)).toBeEnabled();
+  await expect(submitLoader(page)).toBeHidden();
   expect(requests).toBe(1);
 });
 
