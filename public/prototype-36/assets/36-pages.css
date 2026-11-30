@@ -107,18 +107,22 @@ body{width:auto;height:auto;min-width:320px;min-height:100vh;overflow:visible;di
 @media(forced-colors:active){.site-select{appearance:auto;background:Field}}
 .field.is-error input,.field.is-error select,.field.is-error textarea{border-color:#d9705a}
 #contact-captcha:not(:empty){margin-block:12px 16px}
-#contact-form [type=submit]:disabled{opacity:.65;cursor:wait}
+#contact-form [type=submit]:disabled{cursor:wait}
 #contact-form [type=submit]:disabled > svg{display:none}
+.contact-submit-label{display:grid}
+.contact-submit-label > span{grid-area:1/1}
+.contact-submit-pending,#contact-form [type=submit]:disabled .contact-submit-label > :first-child{visibility:hidden}
+#contact-form [type=submit]:disabled .contact-submit-pending{visibility:visible}
 .contact-submit-loader{display:none;width:18px;height:18px;flex-shrink:0;place-items:center}
 #contact-form [type=submit]:disabled .contact-submit-loader{display:grid}
-.contact-submit-loader::before{content:'';width:3px;height:3px;background-color:currentColor;box-shadow:-6px 0 currentColor,6px 0 currentColor}
+.contact-submit-loader::before{content:'';width:4px;height:10px;background-color:currentColor;box-shadow:-7px 0 currentColor,7px 0 currentColor}
 @media(prefers-reduced-motion:no-preference){
  body:not(:has(#motion[aria-pressed=true])) #contact-form [type=submit]:disabled .contact-submit-loader::before{animation:contact-send-signal .9s steps(1) infinite}
 }
 @keyframes contact-send-signal{
- 0%{background-color:transparent;box-shadow:-6px 0 currentColor,6px 0 transparent}
- 33%{background-color:currentColor;box-shadow:-6px 0 transparent,6px 0 transparent}
- 66%{background-color:transparent;box-shadow:-6px 0 transparent,6px 0 currentColor}
+ 0%{background-color:currentColor;box-shadow:-7px 0 currentColor,7px 0 currentColor}
+ 33%{background-color:currentColor;box-shadow:-7px 0 currentColor,7px 0 transparent}
+ 66%{background-color:currentColor;box-shadow:-7px 0 transparent,7px 0 currentColor}
 }
 .hint{margin:0;font-size:12.5px;color:var(--muted)}
 .err{margin:0;font-size:13.5px;color:#ff9c85}

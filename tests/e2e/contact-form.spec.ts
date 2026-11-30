@@ -5,7 +5,7 @@ const endpoint = "https://contact-endpoint.test/webhook/portfolio-contact-v1";
 const captchaScript = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=initContactCaptcha";
 const captcha = (page: Page) => page.getByRole("button", { name: "Проверка (тест)" });
 const captchaStatus = (page: Page) => page.locator("#captcha-status");
-const submit = (page: Page) => page.getByRole("button", { name: "Отправить сообщение" });
+const submit = (page: Page) => page.getByRole("button", { name: /^(Отправить сообщение|Отправляем…)$/ });
 const submitLoader = (page: Page) => submit(page).locator(".contact-submit-loader");
 const status = (page: Page) => page.locator("#form-status");
 const text = "Хочу обсудить frontend-разработку.";
@@ -153,6 +153,7 @@ test("submits the selected contact once, blocks double submit and clears only on
     await submit(page).click();
     await expect(status(page)).toContainText("Отправляем");
     await expect(submit(page)).toBeDisabled();
+    await expect(submit(page)).toHaveAccessibleName("Отправляем…");
     await expect(submitLoader(page)).toBeVisible();
     const animation = () => submitLoader(page).evaluate(element => getComputedStyle(element, "::before").animationName);
     await expect.poll(animation).toBe("contact-send-signal");
@@ -166,6 +167,7 @@ test("submits the selected contact once, blocks double submit and clears only on
   await expect(status(page)).toContainText("Сообщение отправлено. Номер обращения: PORT-42.");
   await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue("");
   await expect(submit(page)).toBeEnabled();
+  await expect(submit(page)).toHaveAccessibleName("Отправить сообщение");
   await expect(submitLoader(page)).toBeHidden();
   expect(requests).toBe(1);
 });

@@ -48,7 +48,10 @@ const captchaSiteKey = import.meta.env.PUBLIC_SMARTCAPTCHA_SITE_KEY ?? "";
     <div id="contact-captcha"></div>
     <p class="err" id="captcha-status" role="status" hidden></p>
     <button class="primary" type="submit" disabled>
-      <span>Отправить сообщение</span>
+      <span class="contact-submit-label">
+        <span>Отправить сообщение</span>
+        <span class="contact-submit-pending">Отправляем…</span>
+      </span>
       <svg aria-hidden="true"><use href="#arrow"/></svg>
       <span class="contact-submit-loader" aria-hidden="true"></span>
     </button>
