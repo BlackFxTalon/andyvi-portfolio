@@ -77,11 +77,12 @@ body{width:auto;height:auto;min-width:320px;min-height:100vh;overflow:visible;di
 .field{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;min-width:0}
 .form-grid .field{margin:0}.form-grid{margin-bottom:16px}
 .field label{font-family:var(--mono);font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted)}
-.field input,.field textarea{width:100%;background:#0a1017;border:1px solid var(--edge);color:var(--ink);padding:12px 14px;font:inherit;font-size:15px;line-height:1.5;border-radius:0}
+.field input,.field select,.field textarea{width:100%;background:#0a1017;border:1px solid var(--edge);color:var(--ink);padding:12px 14px;font:inherit;font-size:15px;line-height:1.5;border-radius:0}
 .field textarea{min-height:170px;resize:vertical}
 .field input::placeholder,.field textarea::placeholder{color:#8a98a6}
-.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--copper-hi);outline-offset:2px;border-color:var(--copper)}
-.field.is-error input,.field.is-error textarea{border-color:#d9705a}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--copper-hi);outline-offset:2px;border-color:var(--copper)}
+.field.is-error input,.field.is-error select,.field.is-error textarea{border-color:#d9705a}
+#contact-form [type=submit]:disabled{opacity:.65;cursor:wait}
 .hint{margin:0;font-size:12.5px;color:var(--muted)}
 .err{margin:0;font-size:13.5px;color:#ff9c85}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

@@ -17,7 +17,7 @@ npm run dev
 
 - `/` — главная с интерактивными окнами.
 - `/works` и `/works/<slug>` — каталог и кейсы. Данные каталога находятся в `src/data/catalog.json`, содержимое кейсов — в `src/components/cases/`.
-- `/about`, `/prices`, `/contacts` — профиль, цены и каналы связи. Форма на `/contacts` работает только в браузере и не отправляет сообщения.
+- `/about`, `/prices`, `/contacts` — профиль, цены и каналы связи. Форма на `/contacts` включается только при сборке с `PUBLIC_CONTACT_WEBHOOK_URL`; без настройки или без JavaScript работают прямые контакты. Подключение n8n и порядок выпуска описаны в [инструкции](integrations/n8n/contact/README.md).
 - `/process` перенаправляет на `/about`. Сайт также отдаёт `robots.txt`, `sitemap.xml` и страницу 404.
 
 Клиентские стили, скрипты и медиа прототипа лежат в `public/prototype-36/`.

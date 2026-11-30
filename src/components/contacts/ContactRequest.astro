@@ -1,1 +1,48 @@
-<section class="window win-ctl" id="request" aria-labelledby="request-label"><div class="titlebar"><h2 id="request-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Написать мне</h2><button class="drag-handle js-control" type="button" data-grip aria-label="Переместить окно «Написать мне»: стрелки двигают на 16 пикселей, с Shift на 48"><span aria-hidden="true"></span></button><div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="request-body" aria-label="Свернуть: Написать мне"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Написать мне"><span class="max-icon" aria-hidden="true"></span></button></div></div><div class="win-body" id="request-body"><p class="form-lead">Расскажите, что хотите создать или улучшить. Если есть сайт, макет или описание задачи, добавьте ссылку.</p><form id="contact-form" method="post" action="#" aria-describedby="form-status privacy-note"><p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></p><div class="form-grid"><div class="field" data-field="name"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться?" aria-invalid="false" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div><div class="field" data-field="email"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="your@email.com" aria-invalid="false" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div></div><div class="field" data-field="message"><label for="f-message">Сообщение</label><textarea id="f-message" name="message" required minlength="10" maxlength="5000" placeholder="Расскажите о задаче, сроках и ожидаемом результате." aria-invalid="false" aria-describedby="e-message h-message"></textarea><p class="hint" id="h-message">Минимум 10 символов, максимум 5000.</p><p class="err" id="e-message" hidden></p></div><div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div><button class="primary" type="submit"><span>Отправить сообщение</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></form></div></section>
+---
+const endpoint = import.meta.env.PUBLIC_CONTACT_WEBHOOK_URL ?? "";
+---
+<section class="window win-ctl" id="request" aria-labelledby="request-label"><div class="titlebar"><h2 id="request-label"><svg aria-hidden="true"><use href="#i-terminal"/></svg>Написать мне</h2><button class="drag-handle js-control" type="button" data-grip aria-label="Переместить окно «Написать мне»: стрелки двигают на 16 пикселей, с Shift на 48"><span aria-hidden="true"></span></button><div class="window-controls js-control"><button type="button" data-action="minimize" aria-expanded="true" aria-controls="request-body" aria-label="Свернуть: Написать мне"><span class="min-icon" aria-hidden="true"></span></button><button type="button" data-action="maximize" aria-label="Развернуть: Написать мне"><span class="max-icon" aria-hidden="true"></span></button></div></div><div class="win-body" id="request-body"><p class="form-lead" id="contact-fallback">Чтобы связаться со мной, <a href="#channels">напишите напрямую</a>.</p>
+  <form id="contact-form" method="post" data-contact-endpoint={endpoint} aria-describedby="privacy-note" hidden>
+    <p class="form-lead">Расскажите о проекте, вакансии или другой задаче. Если есть сайт или макет, добавьте ссылку.</p>
+    <p class="form-status" id="form-status" role="status" aria-atomic="true" hidden></p>
+    <div class="form-grid">
+      <div class="field" data-field="name">
+        <label for="f-name">Имя</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name" />
+        <p class="err" id="e-name" hidden></p>
+      </div>
+      <div class="field" data-field="topic">
+        <label for="f-topic">Тема</label>
+        <select id="f-topic" name="topic" required aria-describedby="e-topic">
+          <option value="">Выберите тему</option>
+          <option value="project">Проект</option>
+          <option value="vacancy">Вакансия</option>
+          <option value="other">Другое</option>
+        </select>
+        <p class="err" id="e-topic" hidden></p>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-reply-method">Как вам ответить?</label>
+        <select id="f-reply-method" name="replyMethod">
+          <option value="email">Email</option>
+          <option value="telegram">Telegram</option>
+        </select>
+      </div>
+      <div class="field" data-field="replyContact">
+        <label for="f-reply-contact" id="label-reply-contact">Ваш email</label>
+        <input id="f-reply-contact" name="replyContact" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-reply-contact" />
+        <p class="err" id="e-reply-contact" hidden></p>
+      </div>
+    </div>
+    <div class="field" data-field="message">
+      <label for="f-message">Сообщение</label>
+      <textarea id="f-message" name="message" required minlength="10" maxlength="3000" aria-describedby="e-message h-message"></textarea>
+      <p class="hint" id="h-message">От 10 до 3000 символов.</p>
+      <p class="err" id="e-message" hidden></p>
+    </div>
+    <p class="form-lead" id="privacy-note">Я использую указанный контакт, чтобы ответить на обращение. Полные копии сообщения отправляются мне на почту и в закрытую группу Telegram.</p>
+    <button class="primary" type="submit" disabled><span>Отправить сообщение</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </form>
+</div></section>
