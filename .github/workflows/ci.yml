@@ -45,6 +45,8 @@ jobs:
         run: npm ci
 
       - name: Validate and build Pages site
+        env:
+          PUBLIC_CONTACT_WEBHOOK_URL: ${{ github.event_name == 'push' && vars.PUBLIC_CONTACT_WEBHOOK_URL || '' }}
         run: npm run validate
 
       - name: Stamp the validated artifact

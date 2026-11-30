@@ -29,11 +29,11 @@ test("about header links to prices", async ({ page, baseURL }) => {
   await expectPortfolioURL(page, baseURL, "/prices");
 });
 
-test("mobile layout fits viewport and contact form states its limitation", async ({ page, baseURL }) => {
+test("mobile layout fits viewport and direct contacts stay available", async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(portfolioPath(baseURL));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto(portfolioPath(baseURL, "/contacts"));
-  await expect(page.locator("#privacy-note")).toContainText("Форма пока не отправляет сообщения");
+  await expect(page.locator("#channels a.channel")).toHaveCount(3);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
