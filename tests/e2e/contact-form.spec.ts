@@ -6,7 +6,7 @@ const captchaScript = "https://smartcaptcha.cloud.yandex.ru/captcha.js?render=on
 const captcha = (page: Page) => page.getByRole("button", { name: "Проверка (тест)" });
 const captchaStatus = (page: Page) => page.locator("#captcha-status");
 const submit = (page: Page) => page.getByRole("button", { name: "Отправить сообщение" });
-const submitLoader = (page: Page) => submit(page).locator(".contact-submit-loader");
+const submitOverlay = (page: Page) => page.locator("#contact-send-overlay");
 const status = (page: Page) => page.locator("#form-status");
 const text = "Хочу обсудить frontend-разработку.";
 
@@ -135,6 +135,7 @@ test("validates the selected reply method without a network request", async ({ p
 });
 
 test("submits the selected contact once, blocks double submit and clears only on acceptance", async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   let requests = 0;
@@ -148,25 +149,27 @@ test("submits the selected contact once, blocks double submit and clears only on
   await visit(page, baseURL);
   await fill(page, "telegram");
   await captcha(page).click();
-  await expect(submitLoader(page)).toBeHidden();
+  await expect(submitOverlay(page)).toBeHidden();
   try {
     await submit(page).click();
-    await expect(status(page)).toContainText("Отправляем");
-    await expect(submit(page)).toBeDisabled();
-    await expect(submitLoader(page)).toBeVisible();
-    const animation = () => submitLoader(page).evaluate(element => getComputedStyle(element, "::before").animationName);
-    await expect.poll(animation).toBe("contact-send-signal");
+    await expect(page.getByRole("dialog", { name: "Отправляем сообщение" })).toBeVisible();
+    expect(await submitOverlay(page).boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+    expect(await submitOverlay(page).evaluate(element => element.matches(":modal"))).toBe(true);
+    const animation = () => submitOverlay(page).locator(".live").first().evaluate(element => getComputedStyle(element).animationName);
+    await expect.poll(animation).toBe("contact-send-trace");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect.poll(animation).toBe("none");
-    await expect(submitLoader(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(submitOverlay(page)).toBeVisible();
     await page.locator("#contact-form").evaluate((node: HTMLFormElement) => node.requestSubmit());
   } finally {
     release();
   }
   await expect(status(page)).toContainText("Сообщение отправлено. Номер обращения: PORT-42.");
+  await expect(status(page)).toBeFocused();
   await expect(page.getByLabel("Сообщение", { exact: true })).toHaveValue("");
   await expect(submit(page)).toBeEnabled();
-  await expect(submitLoader(page)).toBeHidden();
+  await expect(submitOverlay(page)).toBeHidden();
   expect(requests).toBe(1);
 });
 

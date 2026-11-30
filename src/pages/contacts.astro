@@ -3,10 +3,11 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import SiteHeader from "../components/shared/SiteHeader.astro";
 import SiteBackdrop from "../components/shared/SiteBackdrop.astro";
 import SiteFooter from "../components/shared/SiteFooter.astro";
+import LoaderBoard from "../components/shared/LoaderBoard.astro";
 import ContactChannels from "../components/contacts/ContactChannels.astro";
 import ContactRequest from "../components/contacts/ContactRequest.astro";
 ---
-<SiteLayout title="AndyVi — Контакты / 36" description="Связаться с AndyVi: проект, вопрос или предложение по frontend-разработке." canonical="/contacts" styles={["/prototype-36/assets/36-pages.css?v=contact-form-layout"]} scripts={["/prototype-36/assets/page-light.js", "/prototype-36/assets/36-contacts.js?v=smartcaptcha", "/prototype-36/assets/36-win.js"]} modules={["/prototype-36/assets/page-scene.js"]}>
+<SiteLayout title="AndyVi — Контакты / 36" description="Связаться с AndyVi: проект, вопрос или предложение по frontend-разработке." canonical="/contacts" styles={["/prototype-36/assets/36-loader-core.css", "/prototype-36/assets/36-pages.css?v=contact-send-overlay"]} scripts={["/prototype-36/assets/page-light.js", "/prototype-36/assets/36-contacts.js?v=contact-send-overlay", "/prototype-36/assets/36-win.js"]} modules={["/prototype-36/assets/page-scene.js"]}>
 <SiteBackdrop />
 <SiteHeader current="contacts" />
 <main id="main" class="page" tabindex="-1">
@@ -14,4 +15,8 @@ import ContactRequest from "../components/contacts/ContactRequest.astro";
  <div class="cols cols-eq"><div class="stack"><ContactChannels /></div><ContactRequest /></div>
 </main>
 <SiteFooter variant="contact" />
+<dialog class="loader contact-send-overlay" id="contact-send-overlay" aria-labelledby="contact-send-title">
+ <div class="ld-wrap"><LoaderBoard /></div>
+ <h2 id="contact-send-title" tabindex="-1" autofocus>Отправляем сообщение</h2>
+</dialog>
 </SiteLayout>

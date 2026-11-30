@@ -12,6 +12,7 @@
   }
 
   const status = document.getElementById('form-status');
+  const sendOverlay = document.getElementById('contact-send-overlay');
   const fallback = document.getElementById('contact-fallback');
   const button = form.querySelector('[type=submit]');
   const captchaBox = document.getElementById('contact-captcha');
@@ -74,6 +75,7 @@
     });
   }
   method.addEventListener('change', setReplyMethod);
+  sendOverlay?.addEventListener('cancel', event => event.preventDefault());
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -96,8 +98,8 @@
     token = '';
     button.disabled = true;
     controls.forEach(input => { input.disabled = true; });
-    say('Отправляем сообщение…');
     try {
+      sendOverlay?.showModal?.();
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -134,6 +136,10 @@
       try { window.smartCaptcha.reset(widgetId); } catch { showCaptcha(captchaUnavailable); }
       controls.forEach(input => { input.disabled = false; });
       button.disabled = false;
+      if (sendOverlay?.open) {
+        sendOverlay.close();
+        status.focus();
+      }
     }
   });
 
