@@ -1,211 +1,211 @@
 [
   {
     "name": "Vue",
-    "src": "/prototype-36/assets/tech/vue.svg",
+    "src": "/assets/tech/vue.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Nuxt",
-    "src": "/prototype-36/assets/tech/nuxt.svg",
+    "src": "/assets/tech/nuxt.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "TypeScript",
-    "src": "/prototype-36/assets/tech/typescript.svg",
+    "src": "/assets/tech/typescript.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Pinia",
-    "src": "/prototype-36/assets/tech/pinia.svg",
+    "src": "/assets/tech/pinia.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Chart.js",
-    "src": "/prototype-36/assets/tech/chartjs.svg",
+    "src": "/assets/tech/chartjs.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "JavaScript",
-    "src": "/prototype-36/assets/tech/javascript.svg",
+    "src": "/assets/tech/javascript.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Composition API",
-    "src": "/prototype-36/assets/tech/composition-api.svg",
+    "src": "/assets/tech/composition-api.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "SSR",
-    "src": "/prototype-36/assets/tech/ssr.svg",
+    "src": "/assets/tech/ssr.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Axios",
-    "src": "/prototype-36/assets/tech/axios.png",
+    "src": "/assets/tech/axios.png",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "TanStack Query",
-    "src": "/prototype-36/assets/tech/tanstack.svg",
+    "src": "/assets/tech/tanstack.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "HTML5",
-    "src": "/prototype-36/assets/tech/html.svg",
+    "src": "/assets/tech/html.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "SCSS",
-    "src": "/prototype-36/assets/tech/scss.svg",
+    "src": "/assets/tech/scss.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Docker",
-    "src": "/prototype-36/assets/tech/docker.svg",
+    "src": "/assets/tech/docker.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Git",
-    "src": "/prototype-36/assets/tech/git.svg",
+    "src": "/assets/tech/git.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Webpack",
-    "src": "/prototype-36/assets/tech/webpack.svg",
+    "src": "/assets/tech/webpack.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Decap CMS",
-    "src": "/prototype-36/assets/tech/decap.svg",
+    "src": "/assets/tech/decap.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "n8n",
-    "src": "/prototype-36/assets/tech/n8n.svg",
+    "src": "/assets/tech/n8n.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Polza",
-    "src": "/prototype-36/assets/tech/polza.svg",
+    "src": "/assets/tech/polza.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Avito",
-    "src": "/prototype-36/assets/tech/avito.svg",
+    "src": "/assets/tech/avito.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Telegram",
-    "src": "/prototype-36/assets/tech/telegram.svg",
+    "src": "/assets/tech/telegram.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "API",
-    "src": "/prototype-36/assets/tech/api.svg",
+    "src": "/assets/tech/api.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "React",
-    "src": "/prototype-36/assets/tech/react.svg",
+    "src": "/assets/tech/react.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Next.js",
-    "src": "/prototype-36/assets/tech/nextjs.svg",
+    "src": "/assets/tech/nextjs.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Vite",
-    "src": "/prototype-36/assets/tech/vite.svg",
+    "src": "/assets/tech/vite.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Node.js",
-    "src": "/prototype-36/assets/tech/nodejs.svg",
+    "src": "/assets/tech/nodejs.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "NestJS",
-    "src": "/prototype-36/assets/tech/nestjs.svg",
+    "src": "/assets/tech/nestjs.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Prisma",
-    "src": "/prototype-36/assets/tech/prisma.svg",
+    "src": "/assets/tech/prisma.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "PostgreSQL",
-    "src": "/prototype-36/assets/tech/postgresql.svg",
+    "src": "/assets/tech/postgresql.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Python",
-    "src": "/prototype-36/assets/tech/python.svg",
+    "src": "/assets/tech/python.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "FastAPI",
-    "src": "/prototype-36/assets/tech/fastapi.svg",
+    "src": "/assets/tech/fastapi.svg",
     "iconClass": "ti",
     "width": null
   },
   {
     "name": "Fastify",
-    "src": "/prototype-36/assets/tech/fastify.svg",
+    "src": "/assets/tech/fastify.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "SQLite",
-    "src": "/prototype-36/assets/tech/sqlite.svg",
+    "src": "/assets/tech/sqlite.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Avito Messenger API",
-    "src": "/prototype-36/assets/tech/avito.svg",
+    "src": "/assets/tech/avito.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Telegram Bot API",
-    "src": "/prototype-36/assets/tech/telegram.svg",
+    "src": "/assets/tech/telegram.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Inertia.js",
-    "src": "/prototype-36/assets/tech/inertia.svg",
+    "src": "/assets/tech/inertia.svg",
     "iconClass": "ti is-wide",
     "width": "18"
   },
@@ -229,25 +229,25 @@
   },
   {
     "name": "PrimeVue",
-    "src": "/prototype-36/assets/tech/primevue.svg",
+    "src": "/assets/tech/primevue.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Nuxt Content",
-    "src": "/prototype-36/assets/tech/nuxt.svg",
+    "src": "/assets/tech/nuxt.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Tailwind CSS",
-    "src": "/prototype-36/assets/tech/tailwind.svg",
+    "src": "/assets/tech/tailwind.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "REST API",
-    "src": "/prototype-36/assets/tech/api.svg",
+    "src": "/assets/tech/api.svg",
     "iconClass": "ti",
     "width": "18"
   },
@@ -259,31 +259,31 @@
   },
   {
     "name": "CSS Modules",
-    "src": "/prototype-36/assets/tech/css.svg",
+    "src": "/assets/tech/css.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Swiper",
-    "src": "/prototype-36/assets/tech/swiper.svg",
+    "src": "/assets/tech/swiper.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "CSS",
-    "src": "/prototype-36/assets/tech/css.svg",
+    "src": "/assets/tech/css.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Petite Vue",
-    "src": "/prototype-36/assets/tech/vue.svg",
+    "src": "/assets/tech/vue.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "SimpleBar",
-    "src": "/prototype-36/assets/tech/simplebar.svg",
+    "src": "/assets/tech/simplebar.svg",
     "iconClass": "ti is-wide is-light",
     "width": "18"
   },
@@ -311,7 +311,7 @@
   },
   {
     "name": "MobX",
-    "src": "/prototype-36/assets/tech/mobx.svg",
+    "src": "/assets/tech/mobx.svg",
     "iconClass": "ti",
     "width": "18"
   },
@@ -323,7 +323,7 @@
   },
   {
     "name": "TanStack Virtual",
-    "src": "/prototype-36/assets/tech/tanstack.svg",
+    "src": "/assets/tech/tanstack.svg",
     "iconClass": "ti",
     "width": "18"
   },
@@ -341,7 +341,7 @@
   },
   {
     "name": "Vitest",
-    "src": "/prototype-36/assets/tech/vitest.svg",
+    "src": "/assets/tech/vitest.svg",
     "iconClass": "ti",
     "width": "18"
   },
@@ -353,19 +353,19 @@
   },
   {
     "name": "LangGraph",
-    "src": "/prototype-36/assets/tech/langgraph.svg",
+    "src": "/assets/tech/langgraph.svg",
     "iconClass": "ti is-wide",
     "width": "18"
   },
   {
     "name": "GigaChat SDK",
-    "src": "/prototype-36/assets/tech/gigachat.svg",
+    "src": "/assets/tech/gigachat.svg",
     "iconClass": "ti",
     "width": "18"
   },
   {
     "name": "Pydantic",
-    "src": "/prototype-36/assets/tech/pydantic.svg",
+    "src": "/assets/tech/pydantic.svg",
     "iconClass": "ti",
     "width": "18"
   },

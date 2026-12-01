@@ -41,7 +41,7 @@ const slug = Astro.params.slug!;
 const project = cases.find((item) => item.slug === slug);
 if (!project) throw new Error(`Unknown case: ${slug}`);
 const CaseBody = components[project.slug];
-const assets = "/prototype-36/assets/";
+const assets = "/assets/";
 ---
 <SiteLayout title={project.title} description={project.description} canonical={`/works/${slug}`}
   styles={[assets + "36-projects.css", assets + "36-case.css"]}

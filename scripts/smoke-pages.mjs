@@ -24,7 +24,7 @@ const checks = [
     "EnterPlan heading",
   ],
   [
-    "prototype-36/assets/36-favicon.svg",
+    "assets/36-favicon.svg",
     200,
     "image/svg+xml",
     /<svg\b[^>]*>[\s\S]*<\/svg>/i,

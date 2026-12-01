@@ -65,8 +65,8 @@ describe("SEO static contract", () => {
   it("shares canonical and favicon metadata through the Astro layout", async () => {
     const layout = await readFile(join(process.cwd(), "src/layouts/SiteLayout.astro"), "utf8");
     assert.match(layout, /rel="canonical" href=\{canonicalUrl\.toString\(\)\}/);
-    assert.match(layout, /href=\{sitePath\("\/prototype-36\/assets\/36-favicon\.svg"\)\}/);
-    const icon = await readFile(join(process.cwd(), "public/prototype-36/assets/36-favicon.svg"), "utf8");
+    assert.match(layout, /href=\{sitePath\("\/assets\/36-favicon\.svg"\)\}/);
+    const icon = await readFile(join(process.cwd(), "public/assets/36-favicon.svg"), "utf8");
     assert.match(icon, /<svg/);
   });
 

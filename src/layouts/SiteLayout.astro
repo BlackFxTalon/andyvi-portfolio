@@ -26,9 +26,11 @@ const canonicalUrl = new URL(sitePath(canonical), Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl.toString()} />
     {robots && <meta name="robots" content={robots} />}
-    <link rel="icon" href={sitePath("/prototype-36/assets/36-favicon.svg")} />
+    <link rel="icon" href={sitePath("/assets/36-favicon.svg")} />
+    <link rel="stylesheet" href={sitePath("/assets/page-transition.css")} />
     {styles.map((href) => <link rel="stylesheet" href={sitePath(href)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline src={sitePath("/assets/page-transition.js")}></script>
     {home && <script is:inline>try { if (localStorage.getItem('ld36') && !/[?&]loader\b/.test(location.search)) document.documentElement.classList.add('ld-skip'); } catch (e) {}</script>}
     {scripts.map((src) => <script is:inline defer src={sitePath(src)}></script>)}
     {modules.map((src) => <script is:inline type="module" src={sitePath(src)}></script>)}
