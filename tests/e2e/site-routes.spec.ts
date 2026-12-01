@@ -89,14 +89,14 @@ test("sitemap lists exactly the canonical portfolio routes", async ({ page, requ
 
 test("favicon loads from the artifact and Pages does not serve an unprefixed alias", async ({ page, request, baseURL }) => {
   await page.goto(portfolioPath(baseURL));
-  const favicon = portfolioPath(baseURL, "/prototype-36/assets/36-favicon.svg");
+  const favicon = portfolioPath(baseURL, "/assets/36-favicon.svg");
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", favicon);
   const response = await request.get(favicon);
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("image/svg+xml");
   if (portfolioPath(baseURL) !== "/") {
     expect((await request.get("/works")).status()).toBe(404);
-    expect((await request.get("/prototype-36/assets/36-favicon.svg")).status()).toBe(404);
+    expect((await request.get("/assets/36-favicon.svg")).status()).toBe(404);
   }
 });
 

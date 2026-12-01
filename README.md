@@ -20,7 +20,7 @@ npm run dev
 - `/about`, `/prices`, `/contacts` — профиль, цены и каналы связи. Форма на `/contacts` включается только при сборке с `PUBLIC_CONTACT_WEBHOOK_URL` и `PUBLIC_SMARTCAPTCHA_SITE_KEY`; без настройки или без JavaScript работают прямые контакты. Подключение n8n и порядок выпуска описаны в [инструкции](integrations/n8n/contact/README.md).
 - `/process` перенаправляет на `/about`. Сайт также отдаёт `robots.txt`, `sitemap.xml` и страницу 404.
 
-Клиентские стили, скрипты и медиа прототипа лежат в `public/prototype-36/`.
+Клиентские стили, скрипты и медиа лежат в `public/assets/`.
 
 ## Проверки
 

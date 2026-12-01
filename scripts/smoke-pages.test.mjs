@@ -11,7 +11,7 @@ const sha = "a".repeat(40);
 const staleSha = "b".repeat(40);
 const prefix = "/andyvi-portfolio";
 const cli = fileURLToPath(new URL("./smoke-pages.mjs", import.meta.url));
-const faviconPath = "/prototype-36/assets/36-favicon.svg";
+const faviconPath = "/assets/36-favicon.svg";
 const favicon = await readFile(
   new URL(`../public${faviconPath}`, import.meta.url),
   "utf8",
